@@ -25,6 +25,7 @@ engañoso. Por eso cada circuito psiquiátrico trae además una lista explícita
 **lo que no afirma**, y citas con DOI verificables.
 
 ## Contenido
+https://dr-ayax-cucatto.github.io/Neuropsiquiatria/
 
 | Página | Qué muestra |
 |---|---|
