@@ -1,0 +1,262 @@
+{
+  "source": "Extensión de psiquiatría al conjunto de cadenas de relevo. Parcelas HCP-MMP1 (Glasser et al., Nature 2016), estructuras profundas Melbourne Subcortex Atlas S1 (Tian et al., Nat Neurosci 2020), fascículos medidos del atlas poblacional HCP1065 (Yeh 2022).",
+  "language": "es-419",
+  "citation_note": "Cada cadena lleva sus propias citas. Estas cadenas describen MODELOS de la psicosis, no lesiones establecidas; la lista never de cada una dice qué no debe leerse en el dibujo.",
+  "generated_by": "curado a mano para el fork de psiquiatría; validar con scripts/validate_psychiatry_chains.py",
+  "chains": [
+    {
+      "id": "mesolimbic-textbook",
+      "name": "La vía mesolímbica, como la dibuja el manual",
+      "name_en": "The mesolimbic pathway, as the textbook draws it",
+      "story": "El relato clásico de cátedra: las neuronas dopaminérgicas del área tegmental ventral proyectan al núcleo accumbens, y una versión hiperactiva de esa proyección explicaría los síntomas positivos de la esquizofrenia. Es la versión que se toma en el examen, y es la razón por la que todo antipsicótico en uso bloquea receptores D2. Recorrela primero, y después recorré la cadena que la corrige.",
+      "story_en": "The classical teaching account: dopamine neurons of the ventral tegmental area project to the nucleus accumbens, and an overactive version of this projection is said to produce the positive symptoms of schizophrenia.",
+      "domain": "psychiatry",
+      "stages": [
+        {
+          "label": "Área tegmental ventral",
+          "label_en": "Ventral tegmental area",
+          "assets": [{"kind": "marker", "mni": [3, -16, -12], "bilateral": true,
+            "source": "atlas probabilístico 7T del ATV, Trutti et al 2021, Brain Struct Funct, doi 10.1007/s00429-021-02231-w; no tiene malla en el atlas de Melbourne, y la página debe decirlo"}]
+        },
+        {
+          "label": "Núcleo accumbens (estriado ventral)",
+          "label_en": "Nucleus accumbens (ventral striatum)",
+          "assets": [{"kind": "deep", "code": "NAc"}]
+        },
+        {
+          "label": "Pálido ventral (se enciende: todo el globo pálido)",
+          "label_en": "Ventral pallidum (shown: whole globus pallidus)",
+          "assets": [{"kind": "deep", "code": "GP"}]
+        },
+        {
+          "label": "Núcleo mediodorsal del tálamo (se enciende: todo el tálamo)",
+          "label_en": "Mediodorsal thalamus (shown: whole thalamus)",
+          "assets": [{"kind": "deep", "code": "THA"}]
+        },
+        {
+          "label": "Cingulado anterior y corteza prefrontal medial",
+          "label_en": "Anterior cingulate and medial prefrontal cortex",
+          "assets": [
+            {"kind": "parcel", "code": "a24"},
+            {"kind": "parcel", "code": "p32"},
+            {"kind": "parcel", "code": "s32"},
+            {"kind": "parcel", "code": "25"},
+            {"kind": "parcel", "code": "10r"}
+          ]
+        }
+      ],
+      "hops": [
+        {"from": 0, "to": 1, "evidence": "schematic",
+         "note": "el haz prosencefálico medial no está en el atlas HCP1065; esta proyección está establecida por trazado en primates, no por tractografía humana, y nunca debe dibujarse como un cable medido"},
+        {"from": 1, "to": 2, "evidence": "association",
+         "note": "del accumbens al pálido ventral, GABAérgica, trazada en roedor y primate; la malla GP que se enciende es todo el globo pálido, no el pálido ventral"},
+        {"from": 2, "to": 3, "evidence": "association",
+         "note": "proyección palidotalámica al núcleo mediodorsal; la malla THA es todo el tálamo y acá no se resuelve ninguna subdivisión nuclear"},
+        {"from": 3, "to": 4, "evidence": "measured", "bundle": "TR_A_L",
+         "note": "la radiación talámica anterior sí recorre este tramo cortical; TR_A_R es el espejo. Lleva todas las fibras talamocorticales anteriores, no una proyección dopaminérgica, y las estrías son no direccionales"}
+      ],
+      "citations": [
+        {"ref": "Howes OD, Kapur S (2009) The dopamine hypothesis of schizophrenia: version III - the final common pathway. Schizophr Bull 35:549-562", "doi": "10.1093/schbul/sbp006"},
+        {"ref": "Haber SN, Knutson B (2010) The reward circuit: linking primate anatomy and human imaging. Neuropsychopharmacology 35:4-26", "doi": "10.1038/npp.2009.129"}
+      ],
+      "never": [
+        "Este es el relato de cátedra, no la mejor estimación actual de dónde está la alteración: el hallazgo dopaminérgico presináptico en la esquizofrenia no es máximo en el estriado límbico. Recorré después la cadena del estriado asociativo.",
+        "La dopamina no es placer; rastrea saliencia incentiva y error de predicción.",
+        "No existe fascículo medido en el atlas para el salto del ATV al accumbens; el marcador más la geometría punteada es todo lo que este sitio puede mostrar con honestidad.",
+        "La malla GP que se enciende no es el pálido ventral, y la malla THA no es el núcleo mediodorsal.",
+        "La hiperdopaminergia es un modelo de la psicosis, no de la esquizofrenia entera, y no explica ningún síntoma negativo ni cognitivo."
+      ]
+    },
+    {
+      "id": "mesocortical-textbook",
+      "name": "La vía mesocortical, como la dibuja el manual",
+      "name_en": "The mesocortical pathway, as the textbook draws it",
+      "story": "La otra mitad del relato clásico: las mismas células dopaminérgicas del mesencéfalo proyectan hacia adelante, a la corteza prefrontal, y una versión hipoactiva explicaría los síntomas negativos y cognitivos. La anatomía es real. Que su hipoactividad cause esos síntomas es una afirmación mucho más débil que la mitad estriatal de la historia, por un motivo que conviene saber: el trazador de PET que mide síntesis de dopamina con fiabilidad en el estriado rinde mal en la corteza.",
+      "story_en": "The second half of the classical account: the same midbrain dopamine cells also project forward to prefrontal cortex, and an underactive version of this projection is said to produce the negative and cognitive symptoms.",
+      "domain": "psychiatry",
+      "stages": [
+        {
+          "label": "Área tegmental ventral",
+          "label_en": "Ventral tegmental area",
+          "assets": [{"kind": "marker", "mni": [3, -16, -12], "bilateral": true,
+            "source": "atlas probabilístico 7T del ATV, Trutti et al 2021, Brain Struct Funct, doi 10.1007/s00429-021-02231-w; no tiene malla en el atlas de Melbourne"}]
+        },
+        {
+          "label": "Corteza prefrontal dorsolateral (memoria de trabajo)",
+          "label_en": "Dorsolateral prefrontal cortex (working memory)",
+          "assets": [
+            {"kind": "parcel", "code": "46"},
+            {"kind": "parcel", "code": "9-46d"},
+            {"kind": "parcel", "code": "a9-46v"},
+            {"kind": "parcel", "code": "8Ad"}
+          ]
+        },
+        {
+          "label": "Corteza prefrontal medial y cingulado anterior",
+          "label_en": "Medial prefrontal and anterior cingulate cortex",
+          "assets": [
+            {"kind": "parcel", "code": "a24"},
+            {"kind": "parcel", "code": "p32"},
+            {"kind": "parcel", "code": "10r"}
+          ]
+        }
+      ],
+      "hops": [
+        {"from": 0, "to": 1, "evidence": "schematic",
+         "note": "no existe fascículo mesocortical en el atlas HCP1065; el trazado en primates establece la proyección, la tractografía humana no la resuelve"},
+        {"from": 0, "to": 2, "evidence": "schematic",
+         "note": "mismo estatus que la rama dorsolateral; punteada porque acá no hay nada medido"}
+      ],
+      "citations": [
+        {"ref": "Howes OD, Kapur S (2009) The dopamine hypothesis of schizophrenia: version III - the final common pathway. Schizophr Bull 35:549-562", "doi": "10.1093/schbul/sbp006"},
+        {"ref": "McCutcheon R, Beck K, Jauhar S, Howes OD (2018) Defining the locus of dopaminergic dysfunction in schizophrenia: a meta-analysis and test of the mesolimbic hypothesis. Schizophr Bull 44:1301-1311", "doi": "10.1093/schbul/sbx180"}
+      ],
+      "never": [
+        "La capacidad de síntesis de dopamina cortical no se mide con fiabilidad con PET F-DOPA; la hipodopaminergia prefrontal de la versión II se infiere mucho más de lo que se mide.",
+        "No está establecido que los síntomas negativos y cognitivos sean causados por hipodopaminergia mesocortical; el mapeo síntoma a vía es un recurso didáctico.",
+        "Nada en esta cadena es un fascículo medido. Todos los saltos van punteados.",
+        "Las parcelas que se encienden son regiones anatómicas, no déficits funcionales de ningún paciente concreto."
+      ]
+    },
+    {
+      "id": "dopamine-locus-associative",
+      "name": "Dónde está realmente la alteración dopaminérgica",
+      "name_en": "Where the dopamine abnormality actually sits",
+      "story": "La hipótesis mesolímbica no quedó como supuesto: fue puesta a prueba. Al reunir los estudios de PET que dividen el estriado en sus porciones límbica, asociativa y sensitivomotora, la elevación de la función dopaminérgica presináptica en la esquizofrenia resulta máxima en el estriado ASOCIATIVO, dorsal, y no se encuentra de manera confiable en el estriado límbico. La vía que dibuja el manual y el lugar donde cae la medición no son el mismo lugar. Esta cadena recorre el segundo, y cierra el bucle córtico-estriado-tálamo-cortical al que pertenece.",
+      "story_en": "The mesolimbic hypothesis was tested. Pooling the PET studies that split the striatum, the elevation of presynaptic dopamine function is largest in the associative, dorsal striatum, and is not reliably found in the limbic striatum.",
+      "domain": "psychiatry",
+      "stages": [
+        {
+          "label": "Sustancia negra y área tegmental ventral (somas dopaminérgicos)",
+          "label_en": "Substantia nigra and ventral tegmental area (dopamine cell bodies)",
+          "assets": [{"kind": "marker", "mni": [8, -18, -14], "bilateral": true,
+            "source": "coordenada aproximada en el mesencéfalo ventral, abarcando la pars compacta de la sustancia negra y el ATV; ninguna tiene malla en el atlas Melbourne S1, y acá no se las separa"}]
+        },
+        {
+          "label": "Estriado asociativo (se encienden: caudado y putamen enteros)",
+          "label_en": "Associative striatum (shown: whole caudate and putamen)",
+          "assets": [
+            {"kind": "deep", "code": "CAU"},
+            {"kind": "deep", "code": "PUT"}
+          ]
+        },
+        {
+          "label": "Globo pálido",
+          "label_en": "Globus pallidus",
+          "assets": [{"kind": "deep", "code": "GP"}]
+        },
+        {
+          "label": "Tálamo",
+          "label_en": "Thalamus",
+          "assets": [{"kind": "deep", "code": "THA"}]
+        },
+        {
+          "label": "Corteza prefrontal dorsolateral y cingulado anterior dorsal",
+          "label_en": "Dorsolateral prefrontal and dorsal anterior cingulate cortex",
+          "assets": [
+            {"kind": "parcel", "code": "46"},
+            {"kind": "parcel", "code": "9-46d"},
+            {"kind": "parcel", "code": "8Ad"},
+            {"kind": "parcel", "code": "a24"}
+          ]
+        }
+      ],
+      "hops": [
+        {"from": 0, "to": 1, "evidence": "schematic",
+         "note": "la proyección nigroestriada no tiene fascículo en el atlas HCP1065; la elevación que mide el PET F-DOPA está en las terminales estriatales, no en un cable trazado"},
+        {"from": 1, "to": 2, "evidence": "association",
+         "note": "estriatopalidal, GABAérgica, establecida por trazado; sin fascículo en el atlas"},
+        {"from": 2, "to": 3, "evidence": "association",
+         "note": "palidotalámica; el asa lenticular y el fascículo lenticular no son fascículos separados en este atlas"},
+        {"from": 3, "to": 4, "evidence": "measured", "bundle": "TR_A_L",
+         "note": "radiación talámica anterior; TR_A_R es el espejo; lleva todo el tráfico talamocortical anterior, no un canal específico de la psicosis"},
+        {"from": 4, "to": 1, "evidence": "measured", "bundle": "CS_A_L",
+         "note": "las fibras corticoestriadas anteriores cierran el bucle sobre el estriado; CS_A_R es el espejo; este es el tramo descendente sobre el que actúan los modelos glutamatérgicos"}
+      ],
+      "citations": [
+        {"ref": "McCutcheon R, Beck K, Jauhar S, Howes OD (2018) Defining the locus of dopaminergic dysfunction in schizophrenia: a meta-analysis and test of the mesolimbic hypothesis. Schizophr Bull 44:1301-1311", "doi": "10.1093/schbul/sbx180"},
+        {"ref": "Kegeles LS, Abi-Dargham A, Frankle WG, Gil R, Cooper TB, Slifstein M, Hwang DR, Huang Y, Haber SN, Laruelle M (2010) Increased synaptic dopamine function in associative regions of the striatum in schizophrenia. Arch Gen Psychiatry 67:231-239", "doi": "10.1001/archgenpsychiatry.2010.10"}
+      ],
+      "never": [
+        "El atlas no tiene subdivisión límbica, asociativa ni sensitivomotora del estriado. Encender CAU y PUT enciende el caudado y el putamen COMPLETOS; el estriado asociativo es una afirmación sobre una parte de lo que se ve, no sobre todo.",
+        "La capacidad de síntesis de dopamina elevada es una diferencia de grupo con distribuciones superpuestas, no una prueba diagnóstica, y de este dibujo no se lee ningún estudio individual.",
+        "No es una lesión ni una degeneración: las células y el tejido están intactos.",
+        "El hallazgo es de psicosis, no de esquizofrenia en particular; hay elevaciones comparables en la psicosis bipolar.",
+        "Los pacientes resistentes al tratamiento pueden no mostrar elevación alguna, y esa es una de las razones por las que la historia de una sola vía resulta insuficiente."
+      ]
+    },
+    {
+      "id": "nmda-hippocampal-drive",
+      "name": "Hipofunción NMDA y el impulso hipocampal sobre la dopamina",
+      "name_en": "NMDA hypofunction and the hippocampal drive on dopamine",
+      "story": "El relato glutamatérgico parte de un hecho farmacológico: la ketamina y la fenciclidina bloquean el receptor NMDA y producen, en voluntarios sanos, algo que se parece a la psicosis, incluidos rasgos negativos y cognitivos que los agonistas dopaminérgicos no reproducen. La lectura de circuito es que los receptores NMDA de las interneuronas de parvalbúmina, de disparo rápido, son hipofuncionantes; las células piramidales que esas interneuronas frenan quedan desinhibidas, y un hipocampo hiperactivo empuja al sistema dopaminérgico mesencefálico hacia el estado que miden los estudios de PET. Esta es la cadena que une las dos hipótesis: glutamato arriba, dopamina abajo.",
+      "story_en": "The glutamate account starts from a pharmacological fact: NMDA antagonists produce something resembling psychosis. The circuit reading is that NMDA receptors on parvalbumin interneurons are hypofunctional, pyramidal cells become disinhibited, and an overactive hippocampus drives the midbrain dopamine system.",
+      "domain": "psychiatry",
+      "stages": [
+        {
+          "label": "Corteza prefrontal: receptores NMDA de las interneuronas de parvalbúmina",
+          "label_en": "Prefrontal cortex: NMDA receptors on parvalbumin interneurons",
+          "assets": [
+            {"kind": "parcel", "code": "46"},
+            {"kind": "parcel", "code": "9-46d"},
+            {"kind": "parcel", "code": "a24"},
+            {"kind": "parcel", "code": "p32"}
+          ]
+        },
+        {
+          "label": "Hipocampo desinhibido (el modelo lo ubica en CA1 y subículo)",
+          "label_en": "Hippocampus, disinhibited (model locates this in CA1 and subiculum)",
+          "assets": [{"kind": "deep", "code": "HIP"}]
+        },
+        {
+          "label": "Núcleo accumbens",
+          "label_en": "Nucleus accumbens",
+          "assets": [{"kind": "deep", "code": "NAc"}]
+        },
+        {
+          "label": "Pálido ventral (se enciende: todo el globo pálido)",
+          "label_en": "Ventral pallidum (shown: whole globus pallidus)",
+          "assets": [{"kind": "deep", "code": "GP"}]
+        },
+        {
+          "label": "Área tegmental ventral: neuronas dopaminérgicas liberadas de la inhibición",
+          "label_en": "Ventral tegmental area: dopamine neurons released from inhibition",
+          "assets": [{"kind": "marker", "mni": [3, -16, -12], "bilateral": true,
+            "source": "atlas probabilístico 7T del ATV, Trutti et al 2021, Brain Struct Funct, doi 10.1007/s00429-021-02231-w; no tiene malla en el atlas de Melbourne"}]
+        },
+        {
+          "label": "Estriado asociativo: el punto final hiperdopaminérgico (se encienden: caudado y putamen enteros)",
+          "label_en": "Associative striatum: the hyperdopaminergic endpoint (shown: whole caudate and putamen)",
+          "assets": [
+            {"kind": "deep", "code": "CAU"},
+            {"kind": "deep", "code": "PUT"}
+          ]
+        }
+      ],
+      "hops": [
+        {"from": 0, "to": 1, "evidence": "association",
+         "note": "acoplamiento prefronto-hipocampal; el cíngulo C_FPH es geometría vecina que termina en la corteza parahipocámpica, no en el hipocampo propiamente dicho, así que no debe encenderse como este salto"},
+        {"from": 1, "to": 2, "evidence": "measured", "bundle": "F_L",
+         "note": "el fórnix; F_R es el espejo. Las fibras precomisurales que llegan al accumbens son una minoría de este fascículo y el atlas no las separa; las estrías son no direccionales"},
+        {"from": 2, "to": 3, "evidence": "association",
+         "note": "del accumbens al pálido ventral, GABAérgica; la malla GP que se enciende es todo el globo pálido"},
+        {"from": 3, "to": 4, "evidence": "association",
+         "note": "control GABAérgico palidoventral sobre la actividad poblacional de las neuronas dopaminérgicas; este paso es electrofisiología en roedor, no anatomía humana"},
+        {"from": 4, "to": 5, "evidence": "schematic",
+         "note": "no hay fascículo nigroestriado ni mesoestriado en el atlas; va punteado"}
+      ],
+      "citations": [
+        {"ref": "Lisman JE, Coyle JT, Green RW, Javitt DC, Benes FM, Heckers S, Grace AA (2008) Circuit-based framework for understanding neurotransmitter and risk gene interactions in schizophrenia. Trends Neurosci 31:234-242", "doi": "10.1016/j.tins.2008.02.005"},
+        {"ref": "Grace AA (2016) Dysregulation of the dopamine system in the pathophysiology of schizophrenia and depression. Nat Rev Neurosci 17:524-532", "doi": "10.1038/nrn.2016.57"},
+        {"ref": "McCutcheon R, Beck K, Jauhar S, Howes OD (2018) Defining the locus of dopaminergic dysfunction in schizophrenia: a meta-analysis and test of the mesolimbic hypothesis. Schizophr Bull 44:1301-1311", "doi": "10.1093/schbul/sbx180"}
+      ],
+      "never": [
+        "La mayor parte del detalle de circuito viene de electrofisiología en roedor. La evidencia humana es farmacología de la ketamina, hallazgos de interneuronas post mortem y correlación por imágenes, no trazado en pacientes.",
+        "La hipofunción del receptor NMDA es un modelo. No se ha medido como lesión en el cerebro de pacientes vivos, y ningún fármaco que actúe sobre ella funcionó todavía como antipsicótico.",
+        "La malla HIP es el hipocampo entero; la especificidad de CA1 y subículo que postula el modelo no la resuelve nada de lo que se ve acá.",
+        "La psicosis por ketamina se parece a la esquizofrenia; no es esquizofrenia, y el parecido es fuente de hipótesis, no prueba.",
+        "No leas la dirección de la flecha como medida: las estrías del fórnix son no direccionales, y la dirección que se afirma proviene de trazado y de fisiología."
+      ]
+    }
+  ]
+}

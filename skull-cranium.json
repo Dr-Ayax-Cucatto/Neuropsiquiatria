@@ -1,0 +1,8 @@
+{
+ "citation": "BodyParts3D / Anatomography, The Database Center for Life Science, Japan (release 3.0): polygon models of one adult male, 22 skull bones merged. Mitsuhashi N et al., BodyParts3D: 3D structure database for anatomical concepts, Nucleic Acids Research 37:D782 (2009).",
+ "licence": "CC BY-SA 2.1 JP",
+ "source": "lifesciencedb.jp/bp3d, via the community mirror github.com/Kevin-Mattheus-Moerman/BodyParts3D",
+ "registration": "similarity transform only (rotate, uniform scale 1.06, translate): one individual's bones placed around the MNI group-average cortex as a display companion, never a subject-level fit",
+ "vertices": 29004,
+ "faces": 58000
+}

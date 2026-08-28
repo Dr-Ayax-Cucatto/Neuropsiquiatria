@@ -1,0 +1,90 @@
+{
+ "id": "gradient-markers-v1",
+ "title": "Classical body-gradient anchors on the precentral gyrus",
+ "purpose": "Three anchor points per hemisphere mark where the classical motor homunculus places the foot, the hand and the mouth along the precentral gyrus, so the somatotopy page can label the gradient before measured data are loaded.",
+ "space": "MNI152, millimetres; same convention as the site's cortex meshes",
+ "evidence_class": "association",
+ "note": "approximate classical positions, not this atlas's claim; the measured map is the planned ds004044 layer",
+ "generated_by": "curated by hand; sources verified 2026-08-24 against Crossref",
+ "markers": [
+  {
+   "id": "foot-lh",
+   "name": "Foot area, left hemisphere",
+   "mni": [-6, -30, 72],
+   "bilateral": false,
+   "approx": true,
+   "one_liner": "The leg and foot map to the medial crown of the precentral gyrus, at the top of the classical homunculus.",
+   "source": {
+    "ref": "Penfield W, Boldrey E. Somatic motor and sensory representation in the cerebral cortex of man as studied by electrical stimulation. Brain 60:389 (1937); modern fMRI confirmation in Gordon EM et al. Nature 617:351 (2023)",
+    "doi": "10.1093/brain/60.4.389",
+    "doi_modern": "10.1038/s41586-023-05964-2"
+   }
+  },
+  {
+   "id": "hand-lh",
+   "name": "Hand knob, left hemisphere",
+   "mni": [-38, -22, 56],
+   "bilateral": false,
+   "approx": true,
+   "one_liner": "The hand sits at the omega-shaped knob of the precentral gyrus, a landmark reliable enough that surgeons find it by eye.",
+   "source": {
+    "ref": "Yousry TA et al. Localization of the motor hand area to a knob on the precentral gyrus. A new landmark. Brain 120:141 (1997)",
+    "doi": "10.1093/brain/120.1.141"
+   }
+  },
+  {
+   "id": "mouth-lh",
+   "name": "Mouth area, left hemisphere",
+   "mni": [-56, -8, 30],
+   "bilateral": false,
+   "approx": true,
+   "one_liner": "Lips, jaw and tongue occupy the low lateral end of the precentral gyrus, near the sylvian fissure.",
+   "source": {
+    "ref": "Penfield W, Boldrey E. Somatic motor and sensory representation in the cerebral cortex of man as studied by electrical stimulation. Brain 60:389 (1937); modern fMRI confirmation in Gordon EM et al. Nature 617:351 (2023)",
+    "doi": "10.1093/brain/60.4.389",
+    "doi_modern": "10.1038/s41586-023-05964-2"
+   }
+  },
+  {
+   "id": "foot-rh",
+   "name": "Foot area, right hemisphere",
+   "mni": [6, -30, 72],
+   "bilateral": false,
+   "approx": true,
+   "mirrored_from": "foot-lh",
+   "one_liner": "The leg and foot map to the medial crown of the precentral gyrus, at the top of the classical homunculus.",
+   "source": {
+    "ref": "Penfield W, Boldrey E. Somatic motor and sensory representation in the cerebral cortex of man as studied by electrical stimulation. Brain 60:389 (1937); modern fMRI confirmation in Gordon EM et al. Nature 617:351 (2023)",
+    "doi": "10.1093/brain/60.4.389",
+    "doi_modern": "10.1038/s41586-023-05964-2"
+   }
+  },
+  {
+   "id": "hand-rh",
+   "name": "Hand knob, right hemisphere",
+   "mni": [38, -22, 56],
+   "bilateral": false,
+   "approx": true,
+   "mirrored_from": "hand-lh",
+   "one_liner": "The hand sits at the omega-shaped knob of the precentral gyrus, a landmark reliable enough that surgeons find it by eye.",
+   "source": {
+    "ref": "Yousry TA et al. Localization of the motor hand area to a knob on the precentral gyrus. A new landmark. Brain 120:141 (1997)",
+    "doi": "10.1093/brain/120.1.141"
+   }
+  },
+  {
+   "id": "mouth-rh",
+   "name": "Mouth area, right hemisphere",
+   "mni": [56, -8, 30],
+   "bilateral": false,
+   "approx": true,
+   "mirrored_from": "mouth-lh",
+   "one_liner": "Lips, jaw and tongue occupy the low lateral end of the precentral gyrus, near the sylvian fissure.",
+   "source": {
+    "ref": "Penfield W, Boldrey E. Somatic motor and sensory representation in the cerebral cortex of man as studied by electrical stimulation. Brain 60:389 (1937); modern fMRI confirmation in Gordon EM et al. Nature 617:351 (2023)",
+    "doi": "10.1093/brain/60.4.389",
+    "doi_modern": "10.1038/s41586-023-05964-2"
+   }
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neurobiología de las enfermedades psiquiátricas</title>
+<meta name="description" content="Proyecto educativo para comprender las enfermedades psiquiátricas y su base neurobiológica. Circuitos cerebrales recorribles sobre un cerebro tridimensional, con el nivel de evidencia de cada tramo declarado en el dibujo.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root {
+    --ink:#EFF2F7; --dim:#9AA2B1; --faint:#666E7C; --ground:#07080B;
+    --line:#1D222B; --edge:#4A5568; --accent:#3E96F0; --warn:#E0A34B;
+  }
+  * { box-sizing:border-box; }
+  * { scrollbar-color:#2A313D transparent; scrollbar-width:thin; }
+  body { margin:0; background:var(--ground); color:var(--ink);
+    font:400 17px/1.7 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-text-size-adjust:100%; overflow-x:hidden; }
+  .wrap { max-width:820px; margin:0 auto;
+    padding:clamp(30px,6vw,60px) clamp(16px,5vw,32px) 40px; }
+  h1 { margin:0 0 10px; font-size:clamp(26px,6vw,40px); font-weight:500;
+    letter-spacing:-.02em; line-height:1.2; }
+  p { margin:0 0 15px; }
+  a { color:var(--accent); }
+  .lede { color:var(--dim); font-size:17px; margin:0 0 8px; }
+  .key { font-size:13.5px; color:var(--dim); border-left:2px solid var(--line);
+    padding:2px 0 2px 16px; margin:26px 0 34px; }
+  .key b { color:var(--ink); font-weight:500; }
+  h2 { margin:38px 0 8px; font-size:13px; font-weight:500;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--faint); }
+  .cards { display:grid; gap:12px; margin:0 0 8px; }
+  .card { display:block; text-decoration:none; color:inherit;
+    background:#090B10; border:1px solid var(--line); border-radius:10px;
+    padding:16px clamp(14px,3vw,20px);
+    transition:border-color .16s, transform .16s; }
+  .card:hover { border-color:var(--edge); transform:translateY(-1px); }
+  .card b { display:block; font-size:16.5px; font-weight:500; margin:0 0 5px;
+    color:var(--ink); }
+  .card span { display:block; font-size:14.5px; color:var(--dim); }
+  .card em { display:block; margin:9px 0 0; font-style:normal;
+    font:500 10px/1.6 ui-monospace,Consolas,monospace; letter-spacing:.12em;
+    text-transform:uppercase; color:#9fd0ff; }
+  .caution { font-size:14px; color:var(--dim); border:1px solid #2C2418;
+    background:rgba(224,163,75,.05); border-radius:10px;
+    padding:14px clamp(14px,3vw,18px); margin:30px 0 0; }
+  .caution b { color:var(--warn); font-weight:500; }
+  footer { border-top:1px solid var(--line); color:var(--faint);
+    font-size:13.5px; padding:22px 0 0; margin:44px 0 0; }
+  footer a { color:var(--dim); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Neurobiología de las enfermedades psiquiátricas</h1>
+  <p class="lede">Un proyecto educativo para comprender las enfermedades
+    psiquiátricas y su base neurobiológica.</p>
+
+  <p class="key">Los circuitos se recorren sobre un cerebro tridimensional
+    real: superficie cortical promedio del Human Connectome Project, núcleos
+    profundos del atlas de Melbourne y fascículos de sustancia blanca del
+    atlas poblacional HCP1065. <b>Cada tramo declara de qué evidencia
+    proviene</b>: cable sólido si hay un fascículo medido por difusión, arco
+    de guiones si la conexión se conoce por investigación pero no tiene
+    fascículo con nombre en el atlas, arco punteado si es un trayecto
+    didáctico. Fijarse en el trazo es parte del ejercicio.</p>
+
+  <h2>Circuitos</h2>
+  <div class="cards">
+    <a class="card" href="psicosis.html">
+      <b>Dopamina, glutamato y psicosis</b>
+      <span>Las vías mesolímbica y mesocortical como las dibuja el manual, el
+        metaanálisis que corrió la alteración dopaminérgica al estriado
+        asociativo, y el circuito de hipofunción NMDA que une las dos
+        hipótesis.</span>
+      <em>4 circuitos &middot; en español</em>
+    </a>
+    <a class="card" href="somatotopy.html#circuits">
+      <b>Explorador tridimensional</b>
+      <span>El cerebro completo: corteza parcelada en 360 regiones, núcleos
+        profundos, fascículos de sustancia blanca, y los circuitos
+        reproducidos como una señal que avanza estación por estación.</span>
+      <em>Interfaz en inglés</em>
+    </a>
+    <a class="card" href="somatotopy.html?inside=1">
+      <b>Estructuras profundas</b>
+      <span>Tálamo, caudado, putamen, globo pálido, hipocampo, amígdala y
+        núcleo accumbens, vistos por dentro del hemisferio.</span>
+      <em>Interfaz en inglés</em>
+    </a>
+  </div>
+
+  <h2>Cómo leer estos mapas</h2>
+  <div class="caution">
+    <p style="margin:0"><b>Son atlas promedio con fines docentes.</b> Las
+      imágenes provienen de promedios poblacionales de cientos o miles de
+      personas sanas. De un atlas promedio no se lee ningún cerebro
+      individual, y nada de este sitio sirve para diagnosticar ni para tomar
+      decisiones clínicas. Los circuitos psiquiátricos, además, describen
+      <i>modelos de un trastorno</i>, no lesiones establecidas: cada uno trae
+      una lista explícita de lo que el dibujo no afirma, y conviene abrirla
+      antes de sacar conclusiones.</p>
+  </div>
+
+  <footer>
+    <p>Este sitio es una obra derivada de
+      <a href="https://github.com/amyleesterling/human-brain">human-brain</a>,
+      de <a href="https://x.com/amyneurons">Amy Sterling</a>, código bajo
+      licencia MIT. Los circuitos de psiquiatría y las páginas en español son
+      agregados propios.</p>
+    <p><a href="creditos.html">Citas, fuentes y licencias</a> &middot;
+      <a href="https://amyleesterling.github.io/human-brain/">Sitio original
+      completo</a></p>
+  </footer>
+</main>
+</body>
+</html>

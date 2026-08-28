@@ -1,0 +1,2235 @@
+{
+ "citation": "Relay chains distilled from published tracing, imaging and review literature, cited per chain in each chain's citations list; parcels HCP-MMP1 (Glasser et al., Nature 2016), deep structures Melbourne Subcortex Atlas (Tian et al., Nature Neuroscience 2020), measured bundles HCP1065 population atlas (Yeh 2022, NeuroImage).",
+ "source": "see citation_note and per-chain citations",
+ "citation_note": "Stage order and hop evidence are distilled from published tract tracing, imaging, and review literature cited per chain. Parcels are HCP-MMP1 (Glasser et al 2016, doi 10.1038/nature18933); deep structures are Melbourne Subcortex Atlas scale 1 (Tian et al 2020, doi 10.1038/s41593-020-00711-6); measured hops ride HCP1065 bundles (Yeh 2022) shipped in data/tracts.json. Diffusion streamlines are undirected and do not demonstrate synapses; stage order comes from the cited anatomy, not from this site's data.",
+ "generated_by": "curated by hand from the session's research reports; validate with scripts/validate_relay_chains.py",
+ "chains": [
+  {
+   "id": "interoceptive-ladder",
+   "name": "Interoceptive pain and temperature: the spinothalamic to insula ladder",
+   "story": "A lamina I signal crosses in the cord, climbs the brainstem, relays in the posterolateral thalamus, and is re-represented stepwise along the insula from posterior to anterior, where it becomes a feeling broadcast to cingulate, orbitofrontal, and amygdala circuits.",
+   "domain": "pain",
+   "stages": [
+    {
+     "label": "Spinal dorsal horn (lamina I, already crossed)",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        0,
+        -44,
+        -60
+       ],
+       "bilateral": false,
+       "source": "spinal cord lies below the MNI152 field of view; marker clamped to the lowest medullary slice by convention"
+      }
+     ]
+    },
+    {
+     "label": "Brainstem spinothalamic ascent",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        7,
+        -36,
+        -34
+       ],
+       "bilateral": false,
+       "source": "illustrative coordinate on the contralateral pontine tegmentum after the Craig 2002 schematic course"
+      }
+     ]
+    },
+    {
+     "label": "Posterolateral thalamus",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "THA"
+      }
+     ]
+    },
+    {
+     "label": "Posterior insula",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "Ig"
+      },
+      {
+       "kind": "parcel",
+       "code": "PoI1"
+      },
+      {
+       "kind": "parcel",
+       "code": "PoI2"
+      }
+     ]
+    },
+    {
+     "label": "Mid insula",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "MI"
+      }
+     ]
+    },
+    {
+     "label": "Anterior insula",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "AVI"
+      },
+      {
+       "kind": "parcel",
+       "code": "AAIC"
+      }
+     ]
+    },
+    {
+     "label": "Anterior and midcingulate cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "a24"
+      },
+      {
+       "kind": "parcel",
+       "code": "p24"
+      },
+      {
+       "kind": "parcel",
+       "code": "a24pr"
+      },
+      {
+       "kind": "parcel",
+       "code": "p24pr"
+      },
+      {
+       "kind": "parcel",
+       "code": "33pr"
+      },
+      {
+       "kind": "parcel",
+       "code": "p32pr"
+      }
+     ]
+    },
+    {
+     "label": "Orbitofrontal cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "13l"
+      },
+      {
+       "kind": "parcel",
+       "code": "OFC"
+      },
+      {
+       "kind": "parcel",
+       "code": "pOFC"
+      }
+     ]
+    },
+    {
+     "label": "Amygdala",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "AMY"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "schematic",
+     "note": "real tract drawn as a cartoon; no spinothalamic bundle exists in the HCP1065 atlas"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "association",
+     "note": "primate lamina I spinothalamic tracing; the medial lemniscus bundle is the wrong system, do not light it here"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "evidence": "association",
+     "note": "no dedicated bundle; TR_S ends in postcentral cortex, not insula, so it must not ride this hop"
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "evidence": "association",
+     "note": "short insulo-insular U fibres; no atlas bundle"
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "evidence": "association",
+     "note": "EMC passes through insular white matter as nearby geometry only, never captioned as this hop"
+    },
+    {
+     "from": 5,
+     "to": 6,
+     "evidence": "association"
+    },
+    {
+     "from": 5,
+     "to": 7,
+     "evidence": "association",
+     "note": "UF is nearby geometry (orbitofrontal to temporopolar), not this hop"
+    },
+    {
+     "from": 5,
+     "to": 8,
+     "evidence": "association",
+     "note": "insulo-amygdalar connections are reciprocal"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Craig AD (2002) How do you feel? Interoception: the sense of the physiological condition of the body. Nat Rev Neurosci 3:655-666",
+     "doi": "10.1038/nrn894"
+    },
+    {
+     "ref": "Craig AD (2009) How do you feel, now? The anterior insula and human awareness. Nat Rev Neurosci 10:59-70",
+     "doi": "10.1038/nrn2555"
+    },
+    {
+     "ref": "Mufson EJ, Mesulam MM (1982) Insula of the old world monkey. III: Efferent cortical output and comments on function. J Comp Neurol 212:38-52",
+     "doi": "10.1002/cne.902120104"
+    }
+   ],
+   "never": [
+    "The posterior to anterior insula gradient is a population level anatomical and functional story, not a measured signal path in this dataset.",
+    "Cingulate, orbitofrontal, and amygdala stages are parallel targets of the anterior insula, not a continuation of a serial ladder; no arrows between them.",
+    "VMpo as a distinct human nucleus is contested (Craig's proposal); copy must say posterolateral thalamus for the atlas asset.",
+    "No direction claims stronger than 'signals are thought to climb'; the insular hops are reciprocal."
+   ]
+  },
+  {
+   "id": "dorsal-column-ladder",
+   "name": "Discriminative touch: dorsal column, medial lemniscus, and the parietal hierarchy",
+   "story": "Fine touch travels uncrossed up the dorsal columns, crosses at the medulla, relays in VPL, lands in area 3b, and is elaborated stepwise through areas 1 and 2 into posterior parietal area 5 and S2, feeding premotor and motor cortex for action.",
+   "domain": "touch",
+   "stages": [
+    {
+     "label": "Cervical dorsal columns",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        0,
+        -44,
+        -60
+       ],
+       "bilateral": false,
+       "source": "spinal cord lies below the MNI152 field of view; shared cord marker clamped to the lowest medullary slice"
+      }
+     ]
+    },
+    {
+     "label": "Dorsal column nuclei (decussation here)",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        5,
+        -46,
+        -54
+       ],
+       "bilateral": true,
+       "source": "standard brainstem anatomy; illustrative coordinate in the caudal dorsal medulla"
+      }
+     ]
+    },
+    {
+     "label": "Thalamus, VPL",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "THA"
+      }
+     ]
+    },
+    {
+     "label": "Area 3b (with 3a for proprioception)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "3b"
+      },
+      {
+       "kind": "parcel",
+       "code": "3a"
+      }
+     ]
+    },
+    {
+     "label": "Area 1",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "1"
+      }
+     ]
+    },
+    {
+     "label": "Area 2",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "2"
+      }
+     ]
+    },
+    {
+     "label": "Posterior parietal area 5",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "5m"
+      },
+      {
+       "kind": "parcel",
+       "code": "5L"
+      },
+      {
+       "kind": "parcel",
+       "code": "5mv"
+      }
+     ]
+    },
+    {
+     "label": "S2 (parietal operculum)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "OP1"
+      },
+      {
+       "kind": "parcel",
+       "code": "OP4"
+      }
+     ]
+    },
+    {
+     "label": "Premotor cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "6d"
+      },
+      {
+       "kind": "parcel",
+       "code": "6v"
+      },
+      {
+       "kind": "parcel",
+       "code": "6mp"
+      }
+     ]
+    },
+    {
+     "label": "Primary motor cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "4"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "schematic",
+     "note": "textbook DCML; no cord level bundle in the atlas"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "measured",
+     "bundle": "ML_L",
+     "note": "the lower two thirds of the medial lemniscus bundle genuinely trace this hop; ML_R mirrors; streamlines are undirected"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "evidence": "measured",
+     "bundle": "TR_S_L",
+     "note": "superior thalamic radiation carries all superior thalamocortical fibres, not touch specifically; the upper ML also reaches postcentral cortex in this reconstruction"
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "evidence": "association",
+     "note": "mainly serial; areas 1 and 2 also receive direct thalamic input"
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "evidence": "association",
+     "note": "serial elaboration with growing receptive field complexity; short U fibres, no atlas bundle"
+    },
+    {
+     "from": 5,
+     "to": 6,
+     "evidence": "association",
+     "note": "SLF1 is nearby superior parietal to frontal geometry, not this hop"
+    },
+    {
+     "from": 5,
+     "to": 7,
+     "evidence": "association",
+     "note": "SLF3 runs parietal operculum to ventral frontal cortex and is nearby geometry only, not this hop"
+    },
+    {
+     "from": 6,
+     "to": 8,
+     "evidence": "association"
+    },
+    {
+     "from": 8,
+     "to": 9,
+     "evidence": "schematic",
+     "note": "the tidy 'then M1' arrow simplifies a parallel, reciprocal network; CST is the measured motor outflow of the final stage, an epilogue, not part of the sensory climb"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Delhaye BP, Long KH, Bensmaia SJ (2018) Neural basis of touch and proprioception in primate cortex. Compr Physiol 8:1575-1602",
+     "doi": "10.1002/cphy.c170033"
+    },
+    {
+     "ref": "Felleman DJ, Van Essen DC (1991) Distributed hierarchical processing in the primate cerebral cortex. Cereb Cortex 1:1-47",
+     "doi": "10.1093/cercor/1.1.1"
+    },
+    {
+     "ref": "Craig AD (2002) How do you feel? Interoception. Nat Rev Neurosci 3:655-666",
+     "doi": "10.1038/nrn894"
+    }
+   ],
+   "never": [
+    "The 3b to 1 to 2 series is a dominant flow simplification; areas 1 and 2 also get direct thalamic input, so say mainly serial.",
+    "Area 5 and S2 are parallel elaborations, not sequential stages; no arrow between them.",
+    "ML and TR_S streamline bundles are diffusion reconstructions with no direction information; arrows on them are interpretation, not measurement."
+   ]
+  },
+  {
+   "id": "affective-pain-parabrachial",
+   "name": "Affective pain: the medial spino-parabrachial route",
+   "story": "The same spinal nociceptive neurons also feed a medial route through the parabrachial nucleus into the amygdala and, via medial thalamus, into midcingulate cortex, which is why pain feels bad before it feels precisely located.",
+   "domain": "pain",
+   "stages": [
+    {
+     "label": "Spinal dorsal horn (lamina I)",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        0,
+        -44,
+        -60
+       ],
+       "bilateral": false,
+       "source": "spinal cord lies below the MNI152 field of view; shared cord marker clamped to the lowest medullary slice"
+      }
+     ]
+    },
+    {
+     "label": "Parabrachial nucleus (dorsolateral pons)",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        7,
+        -36,
+        -30
+       ],
+       "bilateral": true,
+       "source": "human brainstem fMRI localizations of the parabrachial complex; coordinate approximate"
+      }
+     ]
+    },
+    {
+     "label": "Amygdala (central nucleus territory)",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "AMY"
+      }
+     ]
+    },
+    {
+     "label": "Medial thalamus (MD and intralaminar)",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "THA"
+      }
+     ]
+    },
+    {
+     "label": "Anterior midcingulate cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "a24pr"
+      },
+      {
+       "kind": "parcel",
+       "code": "p24pr"
+      },
+      {
+       "kind": "parcel",
+       "code": "33pr"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "association",
+     "note": "the dense quantitative anatomy is rodent (Gauriau and Bernard 2002); primate homology accepted but thinner; no measured bundle"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "association",
+     "note": "rodent forward evidence base; human relevance via imaging of aversive processing; no measured bundle"
+    },
+    {
+     "from": 0,
+     "to": 3,
+     "evidence": "association",
+     "note": "medial spinothalamic route to MD and intralaminar nuclei; primate tracing (Dum et al 2009); no measured bundle"
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "evidence": "association",
+     "note": "C_FP is nearby cingulum geometry along the cingulate gyrus, not this thalamocortical hop"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Gauriau C, Bernard JF (2002) Pain pathways and parabrachial circuits in the rat. Exp Physiol 87:251-258",
+     "doi": "10.1113/eph8702357"
+    },
+    {
+     "ref": "Dum RP, Levinthal DJ, Strick PL (2009) The spinothalamic system targets motor and sensory areas in the cerebral cortex of monkeys. J Neurosci 29:14223-14235",
+     "doi": "10.1523/JNEUROSCI.3398-09.2009"
+    },
+    {
+     "ref": "Vogt BA (2005) Pain and emotion interactions in subregions of the cingulate gyrus. Nat Rev Neurosci 6:533-544",
+     "doi": "10.1038/nrn1704"
+    }
+   ],
+   "never": [
+    "Do not present the rodent parabrachial wiring as demonstrated human anatomy; the label is association with a rodent forward evidence base.",
+    "The amygdala and medial thalamus stages are parallel branches; no arrow between them.",
+    "'Pain affect lives in ACC' is too strong; nociceptive responses sit mainly in anterior midcingulate cortex, not pregenual ACC."
+   ]
+  },
+  {
+   "id": "descending-modulation",
+   "name": "Descending pain modulation: cortex to PAG to RVM to cord",
+   "story": "Expectation and emotion let the forebrain turn pain down or up: cingulate, insular, orbitofrontal, amygdalar, and hypothalamic inputs converge on the periaqueductal gray, which drives the rostral ventromedial medulla, whose fibres descend to gate nociception at the spinal dorsal horn.",
+   "domain": "pain",
+   "stages": [
+    {
+     "label": "Forebrain sources (cingulate, anterior insula, OFC, amygdala, hypothalamus)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "a24"
+      },
+      {
+       "kind": "parcel",
+       "code": "p24"
+      },
+      {
+       "kind": "parcel",
+       "code": "p32pr"
+      },
+      {
+       "kind": "parcel",
+       "code": "a24pr"
+      },
+      {
+       "kind": "parcel",
+       "code": "AVI"
+      },
+      {
+       "kind": "parcel",
+       "code": "AAIC"
+      },
+      {
+       "kind": "parcel",
+       "code": "13l"
+      },
+      {
+       "kind": "deep",
+       "code": "AMY"
+      },
+      {
+       "kind": "marker",
+       "mni": [
+        3,
+        -2,
+        -12
+       ],
+       "bilateral": true,
+       "source": "hypothalamus is not in the Melbourne S1 atlas; approximate coordinate"
+      }
+     ]
+    },
+    {
+     "label": "Periaqueductal gray",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        1,
+        -29,
+        -12
+       ],
+       "bilateral": false,
+       "source": "Linnman et al 2012 PAG neuroimaging review, Neuroimage 60:505-522, doi 10.1016/j.neuroimage.2011.11.095"
+      }
+     ]
+    },
+    {
+     "label": "Rostral ventromedial medulla",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        0,
+        -34,
+        -48
+       ],
+       "bilateral": false,
+       "source": "human brainstem fMRI convention, midline rostral medulla; coordinate approximate"
+      }
+     ]
+    },
+    {
+     "label": "Spinal dorsal horn",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        0,
+        -44,
+        -60
+       ],
+       "bilateral": false,
+       "source": "spinal cord lies below the MNI152 field of view; shared cord marker clamped to the lowest medullary slice"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "association",
+     "note": "the forebrain sources are parallel convergent inputs, not a sequence; no measured bundle, and CST is motor outflow, not this pathway"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "association",
+     "note": "core circuit of Fields' on cell and off cell model; no measured bundle"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "evidence": "schematic",
+     "note": "association in animals; the human descending course in the dorsolateral funiculus is inferred, so the drawn line is schematic"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Millan MJ (2002) Descending control of pain. Prog Neurobiol 66:355-474",
+     "doi": "10.1016/S0301-0082(02)00009-6"
+    },
+    {
+     "ref": "Fields H (2004) State-dependent opioid control of pain. Nat Rev Neurosci 5:565-575",
+     "doi": "10.1038/nrn1431"
+    },
+    {
+     "ref": "Bushnell MC, Ceko M, Low LA (2013) Cognitive and emotional control of pain and its disruption in chronic pain. Nat Rev Neurosci 14:502-511",
+     "doi": "10.1038/nrn3516"
+    }
+   ],
+   "never": [
+    "Never caption this chain as purely pain suppression; the system facilitates as well as inhibits (Fields' on cells).",
+    "The forebrain sources are parallel inputs, not a sequence.",
+    "Human evidence for the lower hops is largely indirect (fMRI covariation, pharmacology); every hop stays association or schematic, and no HCP1065 bundle exists for any of it."
+   ]
+  },
+  {
+   "id": "basal-ganglia-motor-loop",
+   "name": "Cortico-basal ganglia-thalamo-cortical motor loop",
+   "story": "Motor cortex broadcasts an efference copy into the striatum, and the basal ganglia return a gating signal to cortex through the thalamus, releasing wanted movements and suppressing competitors.",
+   "domain": "motor",
+   "stages": [
+    {
+     "label": "Motor and premotor cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "4"
+      },
+      {
+       "kind": "parcel",
+       "code": "6mp"
+      },
+      {
+       "kind": "parcel",
+       "code": "6d"
+      },
+      {
+       "kind": "parcel",
+       "code": "6a"
+      }
+     ]
+    },
+    {
+     "label": "Striatum (posterior putamen for the motor loop)",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "PUT"
+      }
+     ]
+    },
+    {
+     "label": "Pallidum (whole mesh; the atlas cannot split GPe from GPi)",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "GP"
+      }
+     ]
+    },
+    {
+     "label": "Subthalamic nucleus",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        10,
+        -13,
+        -7
+       ],
+       "bilateral": true,
+       "source": "ATAG 7T probabilistic atlas, Keuken and Forstmann 2015, doi 10.1016/j.dib.2015.02.028; also DISTAL atlas, Ewert et al 2018, doi 10.1016/j.neuroimage.2017.05.015"
+      }
+     ]
+    },
+    {
+     "label": "Motor thalamus (VA and VL territory, anterior ventral part of the mesh)",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "THA"
+      }
+     ]
+    },
+    {
+     "label": "Return to motor and premotor cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "6mp"
+      },
+      {
+       "kind": "parcel",
+       "code": "4"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "measured",
+     "bundle": "CS_S_L",
+     "note": "superior corticostriatal bundle; streamlines are neither motor loop specific nor directional; CS_A covers the prefrontal associative territory"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "association",
+     "note": "striatopallidal projections; no bundle in the atlas; direct (striatum to GPi, go) and indirect (via GPe, stop) pathways are a firing rate heuristic from primate work"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "evidence": "association",
+     "note": "indirect pathway detour, GPe to STN; the hyperdirect cortex to STN path is a fast brake (Nambu 2002), also association"
+    },
+    {
+     "from": 3,
+     "to": 2,
+     "evidence": "association",
+     "note": "STN back to the pallidal output nucleus; the mesh cannot show GPi separately"
+    },
+    {
+     "from": 2,
+     "to": 4,
+     "evidence": "association",
+     "note": "ansa lenticularis and lenticular fasciculus; no bundle; the fine anatomy of the two fascicles is schematic if drawn"
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "evidence": "measured",
+     "bundle": "TR_S_L",
+     "note": "superior thalamic radiation carries all superior thalamocortical fibres, not specifically the pallidal recipient ones"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Alexander GE, DeLong MR, Strick PL (1986) Parallel organization of functionally segregated circuits linking basal ganglia and cortex. Annu Rev Neurosci 9:357-381",
+     "doi": "10.1146/annurev.ne.09.030186.002041"
+    },
+    {
+     "ref": "DeLong MR (1990) Primate models of movement disorders of basal ganglia origin. Trends Neurosci 13:281-285",
+     "doi": "10.1016/0166-2236(90)90110-v"
+    },
+    {
+     "ref": "Nambu A, Tokuno H, Takada M (2002) Functional significance of the cortico-subthalamo-pallidal hyperdirect pathway. Neurosci Res 43:111-117",
+     "doi": "10.1016/s0168-0102(02)00027-5"
+    }
+   ],
+   "never": [
+    "The GP mesh does not distinguish GPe from GPi.",
+    "D1 direct and D2 indirect populations are not perfectly segregated; there is bridging collateralization.",
+    "The rate model does not fully explain Parkinson disease or dyskinesia; it is a heuristic that fails several predictions.",
+    "CS_S streamlines are neither motor loop specific nor directional.",
+    "The loop is not strictly closed at single parcel grain; segregation holds at the territory level."
+   ]
+  },
+  {
+   "id": "cerebro-cerebellar-loop",
+   "name": "Cerebro-cerebellar loop",
+   "story": "Cortex tells the cerebellum what it just commanded, the cerebellum computes a prediction and correction, and sends it back to cortex through the thalamus; each cerebral hemisphere works with the opposite cerebellar hemisphere because the chain crosses twice.",
+   "domain": "motor",
+   "stages": [
+    {
+     "label": "Motor and premotor cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "4"
+      },
+      {
+       "kind": "parcel",
+       "code": "6mp"
+      },
+      {
+       "kind": "parcel",
+       "code": "6d"
+      }
+     ]
+    },
+    {
+     "label": "Ipsilateral pontine nuclei",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        6,
+        -24,
+        -30
+       ],
+       "bilateral": true,
+       "source": "no standard probabilistic atlas at this resolution; schematic placement in the ventral pons"
+      }
+     ]
+    },
+    {
+     "label": "Contralateral cerebellar cortex",
+     "assets": [
+      {
+       "kind": "cerebellum"
+      }
+     ]
+    },
+    {
+     "label": "Dentate nucleus",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        14,
+        -56,
+        -34
+       ],
+       "bilateral": true,
+       "source": "Diedrichsen et al 2011, NeuroImage 54:1786-1794, doi 10.1016/j.neuroimage.2010.10.035"
+      }
+     ]
+    },
+    {
+     "label": "Contralateral thalamus (VL territory, whole mesh shown)",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "THA"
+      }
+     ]
+    },
+    {
+     "label": "Return to motor cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "4"
+      },
+      {
+       "kind": "parcel",
+       "code": "6mp"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "measured",
+     "bundle": "CPT_F_L",
+     "note": "corticopontine frontal bundle; CPT_P carries the parietal contribution"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "measured",
+     "bundle": "MCP",
+     "note": "middle cerebellar peduncle; the first decussation is visible in the bundle"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "evidence": "association",
+     "note": "Purkinje axons to the dentate run inside the cerebellum; no bundle"
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "evidence": "measured",
+     "bundle": "DRTT_L",
+     "note": "dentatorubrothalamic tract with the second decussation in the SCP; most fibres pass through or beside the red nucleus rather than synapsing for this loop, and streamlines do not demonstrate the thalamic synapse"
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "evidence": "measured",
+     "bundle": "DRTT_L",
+     "note": "the upper fan of DRTT reaches precentral cortex; TR_S is the generic alternative"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Middleton FA, Strick PL (2000) Basal ganglia and cerebellar loops: motor and cognitive circuits. Brain Res Rev 31:236-250",
+     "doi": "10.1016/s0165-0173(99)00040-5"
+    },
+    {
+     "ref": "Kelly RM, Strick PL (2003) Cerebellar loops with motor cortex and prefrontal cortex of a nonhuman primate. J Neurosci 23:8432-8444",
+     "doi": "10.1523/JNEUROSCI.23-23-08432.2003"
+    },
+    {
+     "ref": "Bostan AC, Dum RP, Strick PL (2013) Cerebellar networks with the cerebral cortex and basal ganglia. Trends Cogn Sci 17:241-254",
+     "doi": "10.1016/j.tics.2013.03.003"
+    }
+   ],
+   "never": [
+    "The loop is not motor only; virus tracing shows closed loops with prefrontal and parietal cortex too.",
+    "The cerebellum mesh does not localize the hand or motor module; that would need a functional cerebellar atlas.",
+    "DRTT streamlines do not demonstrate the thalamic synapse.",
+    "The red nucleus is not a required relay station of this loop in humans."
+   ]
+  },
+  {
+   "id": "corticospinal-execution",
+   "name": "Corticospinal execution chain",
+   "story": "The plan assembled in premotor and supplementary motor cortex converges on M1, whose axons dive through the internal capsule and brainstem, cross at the pyramidal decussation, and drive spinal motor neurons on the opposite side.",
+   "domain": "motor",
+   "stages": [
+    {
+     "label": "Premotor and supplementary motor cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "6d"
+      },
+      {
+       "kind": "parcel",
+       "code": "6a"
+      },
+      {
+       "kind": "parcel",
+       "code": "6v"
+      },
+      {
+       "kind": "parcel",
+       "code": "6mp"
+      }
+     ]
+    },
+    {
+     "label": "Primary motor cortex (largest single corticospinal source, not the only one)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "4"
+      }
+     ]
+    },
+    {
+     "label": "Pyramidal decussation (low medulla)",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        0,
+        -45,
+        -50
+       ],
+       "bilateral": false,
+       "source": "textbook decussation location; the HCP1065 CST sample ends at the foramen magnum, so the crossing itself is schematic"
+      }
+     ]
+    },
+    {
+     "label": "Spinal cord, lateral corticospinal tract to ventral horn",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        0,
+        -44,
+        -60
+       ],
+       "bilateral": false,
+       "source": "spinal cord lies below the MNI152 field of view; shared cord marker clamped to the lowest medullary slice"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "association",
+     "note": "dense premotor to M1 cortico-cortical projections in short U fibres; S1 areas 3a, 3b, 1, 2 and premotor cortex contribute their own corticospinal axons"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "measured",
+     "bundle": "CST_L",
+     "note": "the bundle spans the vertex to the foramen magnum; the face and mouth branch rides CBT; the crossing itself is below the sample and about 90 percent of fibres cross"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "evidence": "schematic",
+     "note": "off the mesh; endpoint card only"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Lemon RN (2008) Descending pathways in motor control. Annu Rev Neurosci 31:195-218",
+     "doi": "10.1146/annurev.neuro.31.060407.125547"
+    },
+    {
+     "ref": "Welniarz Q, Dusart I, Roze E (2017) The corticospinal tract: evolution, development, and human disorders. Dev Neurobiol 77:810-829",
+     "doi": "10.1002/dneu.22455"
+    },
+    {
+     "ref": "Nachev P, Kennard C, Husain M (2008) Functional role of the supplementary and pre-supplementary motor areas. Nat Rev Neurosci 9:856-869",
+     "doi": "10.1038/nrn2478"
+    }
+   ],
+   "never": [
+    "Not all corticospinal axons arise in M1.",
+    "Not all fibres cross; roughly 10 percent descend ipsilaterally in the anterior corticospinal tract.",
+    "Direct cortico-motoneuronal synapses are strongest for distal hand muscles and are a primate specialization, not a rule for every muscle.",
+    "CST is not the only descending motor pathway; reticulospinal and other systems matter, especially for posture."
+   ]
+  },
+  {
+   "id": "dorsomedial-reach",
+   "name": "Dorsomedial reach chain",
+   "story": "The dorsomedial parieto-frontal channel turns target location and arm state into a reach vector, flowing from visuo-parietal areas through superior parietal cortex into dorsal premotor cortex and on to M1.",
+   "domain": "motor",
+   "stages": [
+    {
+     "label": "Parieto-occipital visual areas (human counterparts of macaque V6A territory)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "V6A"
+      },
+      {
+       "kind": "parcel",
+       "code": "7Am"
+      }
+     ]
+    },
+    {
+     "label": "Superior parietal and medial intraparietal cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "7PC"
+      },
+      {
+       "kind": "parcel",
+       "code": "7AL"
+      },
+      {
+       "kind": "parcel",
+       "code": "MIP"
+      },
+      {
+       "kind": "parcel",
+       "code": "VIP"
+      }
+     ]
+    },
+    {
+     "label": "Dorsal premotor cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "6d"
+      },
+      {
+       "kind": "parcel",
+       "code": "6a"
+      }
+     ]
+    },
+    {
+     "label": "Primary motor cortex (then exit via the corticospinal chain)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "4"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "association",
+     "note": "intraparietal cortico-cortical steps between adjacent cortex; no bundle"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "measured",
+     "bundle": "SLF1_L",
+     "note": "the dorsal SLF branch connects superior parietal to dorsal frontal cortex; streamlines are not reach specific and carry no direction"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "evidence": "association"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Rizzolatti G, Luppino G (2001) The cortical motor system. Neuron 31:889-901",
+     "doi": "10.1016/s0896-6273(01)00423-8"
+    },
+    {
+     "ref": "Filimon F (2010) Human cortical control of hand movements: parietofrontal networks for reaching, grasping, and pointing. Neuroscientist 16:388-407",
+     "doi": "10.1177/1073858410375468"
+    },
+    {
+     "ref": "Vesia M, Crawford JD (2012) Specialization of reach function in human posterior parietal cortex. Exp Brain Res 221:1-18",
+     "doi": "10.1007/s00221-012-3158-9"
+    }
+   ],
+   "never": [
+    "No exact one to one homology between macaque MIP, V6A, PMd and the named parcels; say human counterpart of.",
+    "Reach and grasp channels are not cleanly segregated in humans; fMRI shows substantial overlap.",
+    "SLF1 streamlines are not reach specific."
+   ]
+  },
+  {
+   "id": "dorsolateral-grasp",
+   "name": "Dorsolateral grasp chain",
+   "story": "The dorsolateral channel turns object shape into a hand shape, from anterior intraparietal cortex to ventral premotor cortex and then to the M1 hand area for execution.",
+   "domain": "motor",
+   "stages": [
+    {
+     "label": "Anterior intraparietal area (with haptic neighbors)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "AIP"
+      },
+      {
+       "kind": "parcel",
+       "code": "PFt"
+      },
+      {
+       "kind": "parcel",
+       "code": "7PC"
+      }
+     ]
+    },
+    {
+     "label": "Ventral premotor cortex (human counterpart of macaque F5)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "6v"
+      },
+      {
+       "kind": "parcel",
+       "code": "6r"
+      }
+     ]
+    },
+    {
+     "label": "Primary motor cortex, hand knob (then exit via the corticospinal chain)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "4"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "measured",
+     "bundle": "SLF3_L",
+     "note": "ventral SLF branch, supramarginal and intraparietal to ventral frontal cortex; SLF2 is a broader second rail; the human link rests on dMRI plus homology inference, not tracer certainty"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "association",
+     "note": "F5 to the M1 hand field is a dense primate projection; in humans supported by TMS and imaging, no dedicated bundle"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Jeannerod M, Arbib MA, Rizzolatti G, Sakata H (1995) Grasping objects: the cortical mechanisms of visuomotor transformation. Trends Neurosci 18:314-320",
+     "doi": "10.1016/0166-2236(95)93921-j"
+    },
+    {
+     "ref": "Rizzolatti G, Luppino G (2001) The cortical motor system. Neuron 31:889-901",
+     "doi": "10.1016/s0896-6273(01)00423-8"
+    },
+    {
+     "ref": "Filimon F (2010) Human cortical control of hand movements. Neuroscientist 16:388-407",
+     "doi": "10.1177/1073858410375468"
+    }
+   ],
+   "never": [
+    "Human 6v is not functionally identical to macaque F5, and mirror neuron properties do not transfer to the parcel.",
+    "Grasping is not exclusively dorsolateral; PMd and the dorsomedial stream carry grasp information too.",
+    "AIP to 6v connectivity in humans has not been shown at tracer level certainty; it is dMRI plus homology inference."
+   ]
+  },
+  {
+   "id": "medial-initiation",
+   "name": "Medial initiation chain: pre-SMA to SMA to M1",
+   "story": "The decision to act moves down the medial wall, from pre-SMA for selection and switching, to SMA proper for sequencing and initiation, to M1 for execution.",
+   "domain": "motor",
+   "stages": [
+    {
+     "label": "Inferior frontal cortex (stopping and switching)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "44"
+      },
+      {
+       "kind": "parcel",
+       "code": "FOP4"
+      }
+     ]
+    },
+    {
+     "label": "Pre-supplementary motor area",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "6ma"
+      }
+     ]
+    },
+    {
+     "label": "Supplementary motor area proper",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "6mp"
+      }
+     ]
+    },
+    {
+     "label": "Primary motor cortex (then exit via the corticospinal chain)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "4"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "measured",
+     "bundle": "FAT_L",
+     "note": "frontal aslant tract runs between the inferior frontal gyrus and the pre-SMA and SMA wall; it does not reach M1"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "association",
+     "note": "adjacent medial wall projection; tracing plus human consensus; no bundle"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "evidence": "association",
+     "note": "SMA projects to M1 and also sends its own corticospinal axons"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Nachev P, Kennard C, Husain M (2008) Functional role of the supplementary and pre-supplementary motor areas. Nat Rev Neurosci 9:856-869",
+     "doi": "10.1038/nrn2478"
+    },
+    {
+     "ref": "Dick AS, Garic D, Graziano P, Tremblay P (2019) The frontal aslant tract (FAT) and its role in speech, language and executive function. Cortex 111:148-163",
+     "doi": "10.1016/j.cortex.2018.10.015"
+    }
+   ],
+   "never": [
+    "FAT does not connect SMA to M1; it runs between the superior frontal medial wall and the inferior frontal gyrus.",
+    "Pre-SMA does not project directly to M1 or the cord in any strong sense; its corticospinal and M1 projections are sparse to absent, routing instead through SMA and prefrontal basal ganglia circuits.",
+    "No timing claims; the site has no electrophysiology asset, so nothing about readiness potentials can be shown."
+   ]
+  },
+  {
+   "id": "salience-handoff",
+   "name": "The salience handoff",
+   "story": "The anterior insula flags what matters right now and hands the result to the anterior midcingulate cortex, which recruits action systems and helps switch the brain between its default and executive modes.",
+   "domain": "association",
+   "stages": [
+    {
+     "label": "Anterior insula",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "AVI"
+      },
+      {
+       "kind": "parcel",
+       "code": "AAIC"
+      },
+      {
+       "kind": "parcel",
+       "code": "MI"
+      }
+     ]
+    },
+    {
+     "label": "Dorsal anterior cingulate and anterior midcingulate",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "a24pr"
+      },
+      {
+       "kind": "parcel",
+       "code": "p24pr"
+      },
+      {
+       "kind": "parcel",
+       "code": "33pr"
+      }
+     ]
+    },
+    {
+     "label": "Pre-SMA and cingulate motor recruitment",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "SCEF"
+      },
+      {
+       "kind": "parcel",
+       "code": "6ma"
+      }
+     ]
+    },
+    {
+     "label": "Subcortical amplifiers",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "AMY"
+      }
+     ]
+    },
+    {
+     "label": "Executive control targets (targets, not members)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "p9-46v"
+      },
+      {
+       "kind": "parcel",
+       "code": "46"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "association",
+     "note": "the defining resting state coupling of Seeley 2007; no single named HCP1065 bundle carries this hop; C_FP is context near the medial territory, never the link itself"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "association",
+     "note": "dACC to pre-SMA coupling for action selection (Menon and Uddin 2010)"
+    },
+    {
+     "from": 0,
+     "to": 3,
+     "evidence": "association",
+     "note": "the salience network extends to amygdala, hypothalamus, and dopaminergic midbrain; only the amygdala has a mesh"
+    },
+    {
+     "from": 0,
+     "to": 4,
+     "evidence": "schematic",
+     "note": "the claim that the anterior insula initiates the default to executive switch is model level, from Granger style analyses, not a fibre path; draw dashed"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Seeley WW et al (2007) Dissociable intrinsic connectivity networks for salience processing and executive control. J Neurosci 27:2349-2356",
+     "doi": "10.1523/JNEUROSCI.5587-06.2007"
+    },
+    {
+     "ref": "Menon V, Uddin LQ (2010) Saliency, switching, attention and control: a network model of insula function. Brain Struct Funct 214:655-667",
+     "doi": "10.1007/s00429-010-0262-0"
+    },
+    {
+     "ref": "Uddin LQ (2015) Salience processing and insular cortical function and dysfunction. Nat Rev Neurosci 16:55-61",
+     "doi": "10.1038/nrn3857"
+    }
+   ],
+   "never": [
+    "No measured bundle on the site is 'the salience tract'; there is none, and the von Economo neuron story is cellular, not a bundle.",
+    "The anterior insula does not demonstrably cause the network switch in any individual brain; causality is model level.",
+    "This is not a serial relay in time; the stages co-activate within a couple hundred milliseconds."
+   ]
+  },
+  {
+   "id": "papez-circuit",
+   "name": "The Papez memory circuit",
+   "story": "A closed limbic loop, proposed for emotion in 1937 but now understood as a memory circuit: hippocampal output travels the fornix to the mammillary bodies, jumps to the anterior thalamus, sweeps back over the cingulate and parahippocampal cortex, and re-enters the hippocampus.",
+   "domain": "association",
+   "stages": [
+    {
+     "label": "Hippocampus (subiculum output)",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "HIP"
+      }
+     ]
+    },
+    {
+     "label": "Mammillary bodies",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        2,
+        -9,
+        -13
+       ],
+       "bilateral": true,
+       "source": "Neudorfer et al 2020 hypothalamic atlas, Sci Data 7:305, doi 10.1038/s41597-020-00644-6"
+      }
+     ]
+    },
+    {
+     "label": "Anterior thalamic nuclei (shown: whole thalamus)",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "THA"
+      }
+     ]
+    },
+    {
+     "label": "Cingulate and retrosplenial cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "a24"
+      },
+      {
+       "kind": "parcel",
+       "code": "p24"
+      },
+      {
+       "kind": "parcel",
+       "code": "23d"
+      },
+      {
+       "kind": "parcel",
+       "code": "d23ab"
+      },
+      {
+       "kind": "parcel",
+       "code": "v23ab"
+      },
+      {
+       "kind": "parcel",
+       "code": "RSC"
+      },
+      {
+       "kind": "parcel",
+       "code": "POS1"
+      }
+     ]
+    },
+    {
+     "label": "Parahippocampal and entorhinal cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "PHA1"
+      },
+      {
+       "kind": "parcel",
+       "code": "PHA2"
+      },
+      {
+       "kind": "parcel",
+       "code": "PHA3"
+      },
+      {
+       "kind": "parcel",
+       "code": "PreS"
+      },
+      {
+       "kind": "parcel",
+       "code": "EC"
+      }
+     ]
+    },
+    {
+     "label": "Back to hippocampus",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "HIP"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "measured",
+     "bundle": "F_L",
+     "note": "the fornix bundle ends near the mammillary marker; streamlines are undirected and the synapse itself is association"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "schematic",
+     "note": "the mammillothalamic tract of Vicq d'Azyr is not in the 87 bundle atlas; draw a short dashed arc labelled schematic"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "evidence": "association",
+     "note": "anterior thalamic radiations to cingulate; tract tracing consensus per Bubb 2017"
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "evidence": "measured",
+     "bundle": "C_PH_L",
+     "note": "parahippocampal cingulum sweep; C_PO covers the parolfactory segment and C_FP the dorsal arc"
+    },
+    {
+     "from": 4,
+     "to": 5,
+     "evidence": "association",
+     "note": "entorhinal to hippocampus perforant path; too short for the bundle atlas; schematic if drawn as an arrow"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Bubb EJ, Kinnavane L, Aggleton JP (2017) Hippocampal-diencephalic-cingulate networks for memory and emotion: an anatomical guide. Brain Neurosci Adv 1:2398212817723443",
+     "doi": "10.1177/2398212817723443"
+    },
+    {
+     "ref": "Aggleton JP, Brown MW (1999) Episodic memory, amnesia, and the hippocampal-anterior thalamic axis. Behav Brain Sci 22:425-444",
+     "doi": "10.1017/S0140525X99002034"
+    },
+    {
+     "ref": "Aggleton JP et al (2022) The anterior thalamic nuclei: core components of a tripartite episodic memory system. Nat Rev Neurosci 23:505-516",
+     "doi": "10.1038/s41583-022-00591-8"
+    }
+   ],
+   "never": [
+    "This loop is not the emotion circuit; modern evidence assigns it to episodic memory.",
+    "The mammillary bodies and the mammillothalamic tract have no meshes on the site; marker and dashed arc only.",
+    "The Melbourne THA mesh is not the anterior nuclei; caption the subregion while lighting the whole mesh.",
+    "The fornix does not carry all hippocampal output; substantial output also leaves via entorhinal and direct cortical routes."
+   ]
+  },
+  {
+   "id": "language-dorsal-stream",
+   "name": "The language dorsal stream",
+   "story": "Sound to articulation: posterior temporal speech representations ride the arcuate fasciculus forward to area 55b and the inferior frontal cortex, mapping what you hear onto how you would say it.",
+   "domain": "association",
+   "stages": [
+    {
+     "label": "Posterior superior temporal (phonological) cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "A4"
+      },
+      {
+       "kind": "parcel",
+       "code": "A5"
+      },
+      {
+       "kind": "parcel",
+       "code": "STSdp"
+      },
+      {
+       "kind": "parcel",
+       "code": "TPOJ1"
+      }
+     ]
+    },
+    {
+     "label": "Temporoparietal junction (area Spt territory)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "PSL"
+      },
+      {
+       "kind": "parcel",
+       "code": "STV"
+      }
+     ]
+    },
+    {
+     "label": "Area 55b and inferior frontal cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "55b"
+      },
+      {
+       "kind": "parcel",
+       "code": "44"
+      },
+      {
+       "kind": "parcel",
+       "code": "45"
+      },
+      {
+       "kind": "parcel",
+       "code": "IFJa"
+      },
+      {
+       "kind": "parcel",
+       "code": "6r"
+      }
+     ]
+    },
+    {
+     "label": "Articulatory motor interface",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "6v"
+      },
+      {
+       "kind": "parcel",
+       "code": "4"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "association",
+     "note": "short range hop to the sensorimotor interface Spt of Hickok and Poeppel"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "measured",
+     "bundle": "AF_L",
+     "note": "strongly left lateralized; AF_R holds about one tenth of the left's atlas streamlines, a showable measured asymmetry; direct and indirect segments via inferior parietal cortex exist"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "evidence": "association",
+     "note": "frontal operculum to ventral premotor; do not extend AF here"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Hickok G, Poeppel D (2007) The cortical organization of speech processing. Nat Rev Neurosci 8:393-402",
+     "doi": "10.1038/nrn2113"
+    },
+    {
+     "ref": "Catani M, Jones DK, ffytche DH (2005) Perisylvian language networks of the human brain. Ann Neurol 57:8-16",
+     "doi": "10.1002/ana.20319"
+    },
+    {
+     "ref": "Glasser MF et al (2016) A multi-modal parcellation of human cerebral cortex. Nature 536:171-178",
+     "doi": "10.1038/nature18933"
+    }
+   ],
+   "never": [
+    "The arcuate is not a simple one hop wire from Wernicke's area to Broca's area; direct and indirect segments exist and the classical story is a simplification.",
+    "Comprehension does not travel the arcuate; that is the ventral stream, largely IFOF and temporal routes.",
+    "55b is not Broca's area; it is a distinct parcel dorsal to 44 and 45, newly characterized in 2016."
+   ]
+  },
+  {
+   "id": "visual-two-streams",
+   "name": "The visual dorsal and ventral streams",
+   "story": "From V1 the visual system splits: a dorsal vision-for-action stream climbs into parietal cortex, and a ventral recognition stream runs down the temporal lobe.",
+   "domain": "association",
+   "stages": [
+    {
+     "label": "Lateral geniculate nucleus (shown: whole thalamus)",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "THA"
+      }
+     ]
+    },
+    {
+     "label": "Primary visual cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "V1"
+      }
+     ]
+    },
+    {
+     "label": "Early extrastriate cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "V2"
+      },
+      {
+       "kind": "parcel",
+       "code": "V3"
+      }
+     ]
+    },
+    {
+     "label": "Dorsal stream parietal areas",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "V3A"
+      },
+      {
+       "kind": "parcel",
+       "code": "V6"
+      },
+      {
+       "kind": "parcel",
+       "code": "V6A"
+      },
+      {
+       "kind": "parcel",
+       "code": "V7"
+      },
+      {
+       "kind": "parcel",
+       "code": "IPS1"
+      },
+      {
+       "kind": "parcel",
+       "code": "LIPv"
+      },
+      {
+       "kind": "parcel",
+       "code": "LIPd"
+      },
+      {
+       "kind": "parcel",
+       "code": "VIP"
+      },
+      {
+       "kind": "parcel",
+       "code": "MIP"
+      },
+      {
+       "kind": "parcel",
+       "code": "AIP"
+      },
+      {
+       "kind": "parcel",
+       "code": "7PC"
+      }
+     ]
+    },
+    {
+     "label": "Frontal targets (eye fields, premotor)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "FEF"
+      },
+      {
+       "kind": "parcel",
+       "code": "PEF"
+      },
+      {
+       "kind": "parcel",
+       "code": "6a"
+      }
+     ]
+    },
+    {
+     "label": "V4 and V8 (color, form)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "V4"
+      },
+      {
+       "kind": "parcel",
+       "code": "V8"
+      }
+     ]
+    },
+    {
+     "label": "Posterior inferotemporal and fusiform cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "PIT"
+      },
+      {
+       "kind": "parcel",
+       "code": "FFC"
+      },
+      {
+       "kind": "parcel",
+       "code": "VVC"
+      }
+     ]
+    },
+    {
+     "label": "Anterior temporal object and semantic cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "TE2p"
+      },
+      {
+       "kind": "parcel",
+       "code": "TE2a"
+      },
+      {
+       "kind": "parcel",
+       "code": "TF"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "measured",
+     "bundle": "OR_L",
+     "note": "optic radiation; upstream, CNII carries retina to geniculate as a measured prologue"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "association",
+     "note": "V1 to V2 to V3 are short range steps with no atlas bundle"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "evidence": "association",
+     "note": "Ungerleider-Mishkin and Kravitz consensus for the dorsal climb"
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "evidence": "measured",
+     "bundle": "SLF2_L",
+     "note": "lateral parietal to frontal route; SLF1 carries the medial route; neither is stream specific"
+    },
+    {
+     "from": 2,
+     "to": 5,
+     "evidence": "association"
+    },
+    {
+     "from": 5,
+     "to": 6,
+     "evidence": "measured",
+     "bundle": "ILF_L",
+     "note": "ILF spans the occipital to anterior temporal axis; the stream is a cortical hierarchy and the bundle is supporting white matter"
+    },
+    {
+     "from": 6,
+     "to": 7,
+     "evidence": "measured",
+     "bundle": "ILF_L",
+     "note": "IFOF can be overlaid as the direct occipital to frontal ventral route; VOF links the two streams at the occipital end"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Goodale MA, Milner AD (1992) Separate visual pathways for perception and action. Trends Neurosci 15:20-25",
+     "doi": "10.1016/0166-2236(92)90344-8"
+    },
+    {
+     "ref": "Kravitz DJ, Saleem KS, Baker CI, Mishkin M (2011) A new neural framework for visuospatial processing. Nat Rev Neurosci 12:217-230",
+     "doi": "10.1038/nrn3008"
+    },
+    {
+     "ref": "Kravitz DJ et al (2013) The ventral visual pathway: an expanded neural framework for the processing of object quality. Trends Cogn Sci 17:26-49",
+     "doi": "10.1016/j.tics.2012.10.011"
+    }
+   ],
+   "never": [
+    "The streams are not anatomically sealed pipes; there is heavy crosstalk and at least three dorsal sub-pathways.",
+    "'Where versus what' is not the current formulation; the dorsal stream is vision for action.",
+    "ILF and IFOF are not 'the ventral stream'; the stream is a cortical hierarchy and the bundles are supporting white matter.",
+    "The LGN has no mesh of its own; it sits inside the Melbourne thalamus mesh."
+   ]
+  },
+  {
+   "id": "reward-circuit",
+   "name": "Reward and relief: VTA to accumbens to prefrontal cortex",
+   "story": "Dopamine neurons in the ventral tegmental area broadcast a teaching signal to the nucleus accumbens, which converses with medial prefrontal and orbitofrontal cortex to turn value into motivation and choice.",
+   "domain": "association",
+   "stages": [
+    {
+     "label": "Ventral tegmental area",
+     "assets": [
+      {
+       "kind": "marker",
+       "mni": [
+        3,
+        -16,
+        -12
+       ],
+       "bilateral": true,
+       "source": "Trutti et al 2021 probabilistic 7T VTA atlas, Brain Struct Funct, doi 10.1007/s00429-021-02231-w; no mesh in the Melbourne atlas, say so on screen"
+      }
+     ]
+    },
+    {
+     "label": "Nucleus accumbens",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "NAc"
+      }
+     ]
+    },
+    {
+     "label": "Ventral pallidum (shown: whole globus pallidus)",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "GP"
+      }
+     ]
+    },
+    {
+     "label": "Mediodorsal thalamus (shown: whole thalamus)",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "THA"
+      }
+     ]
+    },
+    {
+     "label": "Medial prefrontal and orbitofrontal cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "25"
+      },
+      {
+       "kind": "parcel",
+       "code": "s32"
+      },
+      {
+       "kind": "parcel",
+       "code": "p32"
+      },
+      {
+       "kind": "parcel",
+       "code": "a24"
+      },
+      {
+       "kind": "parcel",
+       "code": "10r"
+      },
+      {
+       "kind": "parcel",
+       "code": "10v"
+      },
+      {
+       "kind": "parcel",
+       "code": "OFC"
+      },
+      {
+       "kind": "parcel",
+       "code": "pOFC"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "schematic",
+     "note": "the mesolimbic projection runs in the medial forebrain bundle, which is not in the 87 bundle atlas; the projection is rock solid animal tract tracing, but the drawn geometry is dashed and schematic"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "association",
+     "note": "the canonical basal ganglia limbic loop hop (Haber and Knutson 2010); the mesh cannot isolate the ventral pallidum"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "evidence": "association"
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "evidence": "association",
+     "note": "thalamocortical limb; TR_A exists as supporting geometry for thalamus to prefrontal cortex, labelled as the general anterior radiation, never a reward specific wire"
+    },
+    {
+     "from": 4,
+     "to": 0,
+     "evidence": "schematic",
+     "note": "top down prefrontal control of accumbens and VTA is real in animal work; in humans it is model level; draw dashed"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Haber SN, Knutson B (2010) The reward circuit: linking primate anatomy and human imaging. Neuropsychopharmacology 35:4-26",
+     "doi": "10.1038/npp.2009.129"
+    },
+    {
+     "ref": "Russo SJ, Nestler EJ (2013) The brain reward circuitry in mood disorders. Nat Rev Neurosci 14:609-625",
+     "doi": "10.1038/nrn3381"
+    },
+    {
+     "ref": "Berridge KC, Kringelbach ML (2015) Pleasure systems in the brain. Neuron 86:646-664",
+     "doi": "10.1016/j.neuron.2015.02.018"
+    }
+   ],
+   "never": [
+    "The VTA and the medial forebrain bundle have no meshes or measured streamlines on this site; marker plus dashed geometry only, and copy must say no measured bundle exists in the atlas for this hop.",
+    "Dopamine is not pleasure; it tracks incentive salience and prediction error, while hedonic impact lives in small opioid hotspots (wanting versus liking).",
+    "The human VTA to accumbens path has not been traced axonally in humans; evidence is primate tract tracing plus human imaging correspondence.",
+    "The GP mesh shown is not the ventral pallidum."
+   ]
+  },
+  {
+   "id": "auditory-what-stream",
+   "name": "The auditory recognition stream",
+   "story": "Sound rides the acoustic radiation from the thalamus to Heschl's gyrus, then flows forward along the temporal lobe from core to belt to voice and word selective cortex and on to ventral frontal areas.",
+   "domain": "association",
+   "stages": [
+    {
+     "label": "Medial geniculate nucleus (shown: whole thalamus)",
+     "assets": [
+      {
+       "kind": "deep",
+       "code": "THA"
+      }
+     ]
+    },
+    {
+     "label": "Primary auditory cortex",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "A1"
+      }
+     ]
+    },
+    {
+     "label": "Belt and parabelt",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "LBelt"
+      },
+      {
+       "kind": "parcel",
+       "code": "MBelt"
+      },
+      {
+       "kind": "parcel",
+       "code": "PBelt"
+      },
+      {
+       "kind": "parcel",
+       "code": "RI"
+      }
+     ]
+    },
+    {
+     "label": "Anterior superior temporal cortex (voice, word forms)",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "A4"
+      },
+      {
+       "kind": "parcel",
+       "code": "A5"
+      },
+      {
+       "kind": "parcel",
+       "code": "STGa"
+      },
+      {
+       "kind": "parcel",
+       "code": "STSda"
+      }
+     ]
+    },
+    {
+     "label": "Ventral frontal targets",
+     "assets": [
+      {
+       "kind": "parcel",
+       "code": "45"
+      },
+      {
+       "kind": "parcel",
+       "code": "47l"
+      },
+      {
+       "kind": "parcel",
+       "code": "47s"
+      }
+     ]
+    }
+   ],
+   "hops": [
+    {
+     "from": 0,
+     "to": 1,
+     "evidence": "measured",
+     "bundle": "AR_L",
+     "note": "acoustic radiation; upstream, the cochlear nerve rides CNVIII as a measured prologue and the multi-synaptic brainstem relay (cochlear nucleus, superior olive, inferior colliculus) is compressed into a labelled schematic hop before this stage"
+    },
+    {
+     "from": 1,
+     "to": 2,
+     "evidence": "association",
+     "note": "core to belt hierarchy (Rauschecker and Scott)"
+    },
+    {
+     "from": 2,
+     "to": 3,
+     "evidence": "association"
+    },
+    {
+     "from": 3,
+     "to": 4,
+     "evidence": "association",
+     "note": "anterior temporal to inferior frontal via the extreme capsule or uncinate territory; EMC or UF may be overlaid as candidate carriers only, since the attribution is still debated"
+    }
+   ],
+   "citations": [
+    {
+     "ref": "Rauschecker JP, Scott SK (2009) Maps and streams in the auditory cortex: nonhuman primates illuminate human speech processing. Nat Neurosci 12:718-724",
+     "doi": "10.1038/nn.2331"
+    },
+    {
+     "ref": "Hickok G, Poeppel D (2007) The cortical organization of speech processing. Nat Rev Neurosci 8:393-402",
+     "doi": "10.1038/nrn2113"
+    }
+   ],
+   "never": [
+    "The subcortical auditory chain (cochlear nucleus, superior olive, inferior colliculus) is not shown anatomically; it is compressed to a schematic hop.",
+    "The MGN has no mesh of its own; it sits inside the Melbourne thalamus mesh.",
+    "The ventral stream frontal hop does not ride a settled bundle; extreme capsule versus uncinate attribution is still debated, hence candidate carriers only."
+   ]
+  }
+ ]
+}
