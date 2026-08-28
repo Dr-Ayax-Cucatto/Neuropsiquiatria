@@ -1,0 +1,153 @@
+{
+ "id": "ds004044-bodymap-v1",
+ "title": "Whole-body movement map, 62 adults, winner-take-all with margin and stability",
+ "source": "https://s3.amazonaws.com/openneuro.org/ds004044/derivatives/ciftify/sub-NN/results/ses-1_task-motor_hp200_s4_level2.feat/sub-NN_ses-1_task-motor_level2_cope_hp200_s4.dscalar.nii",
+ "accession": "OpenNeuro ds004044, snapshot 2.0.3, derivatives/ciftify level-2 per-subject stacked cope dscalars",
+ "citation": "Ma S, Huang T, Qu Y, Chen X, Zhang Y, Zhen Z. An fMRI dataset for whole-body somatotopic mapping in humans. Sci Data 9, 515 (2022). doi:10.1038/s41597-022-01644-4",
+ "licence": "CC0",
+ "evidence_class": "measured",
+ "n": 62,
+ "task": "voluntary movement of 12 body parts; this is a movement/sensorimotor task map, not a tactile map",
+ "space": "fs_LR 32k grayordinates as shipped, splatted to a 2 mm MNI grid at S1200 midthickness vertex positions",
+ "movements": [
+  "toes",
+  "ankle",
+  "left leg",
+  "right leg",
+  "fingers",
+  "wrist",
+  "forearm",
+  "upper arm",
+  "jaw",
+  "lips",
+  "tongue",
+  "eyes"
+ ],
+ "method": "grayordinate-wise one-sample t across the 62 shipped per-subject level-2 copes per movement (summary-statistics approach); winner-take-all over the 12 group t maps; margin is winner minus runner-up t; stability is the percent of subjects whose own largest cope picks the group winner; no additional preprocessing here",
+ "volume": {
+  "bin": "bodymap.bin",
+  "shape": [
+   70,
+   89,
+   65
+  ],
+  "origin_ijk": [
+   0,
+   0,
+   0
+  ],
+  "affine": [
+   [
+    2.0,
+    0.0,
+    0.0,
+    -68.0
+   ],
+   [
+    0.0,
+    2.0,
+    0.0,
+    -106.0
+   ],
+   [
+    0.0,
+    0.0,
+    2.0,
+    -48.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  ],
+  "layout": "four C-order blocks of equal shape: uint8 winner label (0 none, 1..12 in movements order), int8 winner t in tenths, int8 margin in tenths, uint8 stability percent",
+  "t_scale": 0.1
+ },
+ "anatomy_checks": [
+  {
+   "region": "left paracentral foot area",
+   "mni": [
+    -6,
+    -30,
+    62
+   ],
+   "expected_winners": [
+    "ankle",
+    "left leg",
+    "right leg",
+    "toes"
+   ],
+   "max_winner_t_within_10mm": 18.12,
+   "passed": true
+  },
+  {
+   "region": "left hand knob",
+   "mni": [
+    -38,
+    -22,
+    56
+   ],
+   "expected_winners": [
+    "fingers",
+    "forearm",
+    "wrist"
+   ],
+   "max_winner_t_within_10mm": 21.44,
+   "passed": true
+  },
+  {
+   "region": "right hand knob",
+   "mni": [
+    38,
+    -22,
+    56
+   ],
+   "expected_winners": [
+    "fingers",
+    "forearm",
+    "wrist"
+   ],
+   "max_winner_t_within_10mm": 19.9,
+   "passed": true
+  },
+  {
+   "region": "left ventral precentral face area",
+   "mni": [
+    -56,
+    -6,
+    24
+   ],
+   "expected_winners": [
+    "jaw",
+    "lips",
+    "tongue"
+   ],
+   "max_winner_t_within_10mm": 21.64,
+   "passed": true
+  },
+  {
+   "region": "left homuncular gradient in z",
+   "z_foot_hand_face": [
+    64.0,
+    54.0,
+    28.0
+   ],
+   "passed": true
+  },
+  {
+   "region": "somatotopic separation",
+   "face_winners_in_foot_area": 0.0,
+   "lower_limb_winners_in_face_area": 0.032,
+   "passed": true
+  }
+ ],
+ "limitations": [
+  "Overt movement in healthy adults: an efferent plus afferent sensorimotor map, not pure touch somatotopy",
+  "Winner-take-all hides runners-up by construction; the margin and stability blocks exist so overlap is shown, use them",
+  "Fingers were moved together, so no within-hand finger map",
+  "Cortex only; the shipped grayordinate files' subcortex is a possible later layer"
+ ],
+ "generated_by": "build_bodymap.py"
+}

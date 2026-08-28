@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es-419">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dopamina, glutamato y psicosis | Mapa cortical</title>
+<meta name="description" content="Las vías mesolímbica y mesocortical como las dibuja el manual, el metaanálisis que corrió la alteración dopaminérgica al estriado asociativo, y el circuito de hipofunción NMDA que une el glutamato con la dopamina. Cada uno se puede recorrer como una señal animada sobre el cerebro 3D.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  :root {
+    --ink:#EFF2F7; --dim:#9AA2B1; --faint:#666E7C; --ground:#07080B;
+    --panel:#0F1218; --line:#1D222B; --edge:#4A5568; --accent:#3E96F0;
+    --warn:#E0A34B;
+  }
+  * { box-sizing:border-box; }
+  * { scrollbar-color: #2A313D transparent; scrollbar-width: thin; }
+  body { margin:0; background:var(--ground); color:var(--ink);
+    font:400 17px/1.7 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-text-size-adjust:100%; overflow-x:hidden; }
+  .wrap { max-width:820px; margin:0 auto;
+    padding:clamp(26px,5vw,48px) clamp(16px,5vw,32px) 40px; }
+  h1 { margin:0 0 8px; font-size:clamp(24px,5vw,34px); font-weight:500;
+    letter-spacing:-.015em; }
+  p { margin:0 0 15px; }
+  a { color:var(--accent); }
+  .lede { color:var(--dim); font-size:16px; }
+  .key { font-size:13.5px; color:var(--dim); border-left:2px solid var(--line);
+    padding:2px 0 2px 16px; margin:20px 0 30px; }
+  .key b { color:var(--ink); font-weight:500; }
+  .caution { font-size:14px; color:var(--dim); border:1px solid #2C2418;
+    background:rgba(224,163,75,.05); border-radius:10px;
+    padding:14px clamp(14px,3vw,18px); margin:22px 0 30px; }
+  .caution b { color:var(--warn); font-weight:500; }
+  h2.dom { margin:40px 0 6px; font-size:13px; font-weight:500;
+    letter-spacing:.12em; text-transform:uppercase; color:var(--faint); }
+  h2.dom + p.domnote { font-size:14px; color:var(--dim); margin:0 0 16px; }
+  .chain { background:#090B10; border:1px solid var(--line); border-radius:10px;
+    padding:16px clamp(14px,3vw,20px) 14px; margin:0 0 14px; }
+  .chain h3 { margin:0 0 6px; font-size:16.5px; font-weight:500; }
+  .chain p.story { font-size:14.5px; color:var(--dim); margin:0 0 10px; }
+  .chain .path { font-size:12.5px; color:var(--faint); margin:0 0 10px; }
+  .chain .path b { color:var(--dim); font-weight:500; }
+  .rail { display:block; width:100%; height:auto; margin:2px 0 10px; }
+  .rail .px { offset-rotate:0deg;
+    animation:rail-run var(--dur,10s) linear infinite paused; }
+  .chain.live .px { animation-play-state:running; }
+  @keyframes rail-run { from { offset-distance:0%; } to { offset-distance:100%; } }
+  @media (prefers-reduced-motion: reduce) { .rail .px { display:none; } }
+  .mix { display:inline-block; font:500 10px/1.6 ui-monospace,Consolas,monospace;
+    letter-spacing:.12em; text-transform:uppercase; color:#9fd0ff;
+    border:1px solid rgba(122,186,246,.3); border-radius:7px;
+    padding:2px 10px; margin:0 8px 8px 0; background:rgba(62,150,240,.05); }
+  .play { display:inline-block; font-size:13.5px; color:#cfe6ff;
+    border:1px solid rgba(122,186,246,.45); border-radius:6px;
+    padding:6px 14px; text-decoration:none; background:rgba(62,150,240,.08); }
+  .play:hover { background:rgba(62,150,240,.18); }
+  details.never { margin:12px 0 0; }
+  details.never summary { cursor:pointer; font-size:12.5px; color:var(--faint);
+    letter-spacing:.04em; }
+  details.never summary:hover { color:var(--dim); }
+  details.never ul { margin:10px 0 0; padding:0 0 0 18px;
+    font-size:13.5px; color:var(--dim); }
+  details.never li { margin:0 0 7px; }
+  details.never ol.cites { margin:12px 0 0; padding:0 0 0 18px;
+    font-size:12.5px; color:var(--faint); }
+  .filter { display:flex; flex-wrap:wrap; gap:8px; align-items:center;
+    margin:26px 0 4px; font-size:13px; color:var(--faint); }
+  .filter button { font:500 11px/1.6 ui-monospace,Consolas,monospace;
+    letter-spacing:.08em; text-transform:uppercase; cursor:pointer;
+    color:var(--dim); background:transparent; border:1px solid var(--line);
+    border-radius:20px; padding:5px 12px; }
+  .filter button:hover { border-color:var(--edge); color:var(--ink); }
+  .filter button[aria-pressed="true"] { background:rgba(62,150,240,.12);
+    border-color:rgba(122,186,246,.45); color:#cfe6ff; }
+  .chain.muted { opacity:.34; }
+  .status { color:var(--faint); }
+  footer { border-top:1px solid var(--line); color:var(--faint);
+    font-size:13.5px; padding:22px 0 0; margin:44px 0 0; }
+  footer a { color:var(--dim); }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>Dopamina, glutamato y psicosis</h1>
+  <p class="lede">Cuatro circuitos de la biología de la esquizofrenia: las dos
+    vías dopaminérgicas tal como las dibuja cualquier manual, el metaanálisis
+    que corrió la alteración a otro lugar, y el circuito glutamatérgico que
+    une las dos explicaciones.
+    <b style="color:var(--ink);font-weight:500">Cada uno se puede reproducir
+    como animación sobre el cerebro 3D</b>: una luz recorre el trayecto,
+    estación por estación.</p>
+
+  <p class="key">Las animaciones dibujan tres clases de trayecto, y el trazo
+    dice cuál es: los <b>cables sólidos que laten</b> son fascículos medidos
+    por imágenes de difusión en un atlas poblacional, los <b>arcos de guiones</b>
+    son conexiones conocidas por la investigación pero sin un fascículo con
+    nombre en ese atlas, y los <b>arcos punteados</b> son trayectos didácticos
+    esquemáticos. Fijate cuánto de esta página va punteado. Las estrías de
+    difusión no tienen dirección, así que la luz en movimiento es una guía
+    para el ojo, no una afirmación de sentido; donde se afirma una dirección,
+    proviene de estudios de trazado.</p>
+
+  <div class="caution">
+    <p style="margin:0"><b>Estos circuitos se leen distinto de los demás del
+      sitio.</b> Las cadenas de dolor y de tacto describen anatomía
+      establecida. Estas cuatro describen <i>modelos de un trastorno</i>. Las
+      vías son reales; que un síntoma determinado surja de una vía determinada
+      es una hipótesis, y en un caso una hipótesis que fue puesta a prueba y
+      resultó señalar la parte equivocada del estriado. Cada cadena trae una
+      lista <i>Qué no afirma esto</i>. Abrila. Nada de acá sirve para
+      diagnosticar, y de un atlas promedio no se lee ningún cerebro
+      individual.</p>
+  </div>
+
+  <div class="filter">
+    <span>Mostrar cadenas que contengan:</span>
+    <button type="button" data-tier="all" aria-pressed="true">Todo</button>
+    <button type="button" data-tier="association" aria-pressed="false">Trazado o medido</button>
+    <button type="button" data-tier="measured" aria-pressed="false">Solo fascículos medidos</button>
+  </div>
+  <p class="status" data-status>Cargando los circuitos.</p>
+  <div data-list></div>
+
+  <h2 class="dom">En qué queda cada hipótesis</h2>
+  <p class="domnote">La dopamina explica por qué todo antipsicótico eficaz
+    bloquea receptores D2, y no explica ningún síntoma negativo ni cognitivo.
+    El glutamato explica por qué la ketamina reproduce los rasgos que los
+    agonistas dopaminérgicos no pueden reproducir, y todavía no dio un
+    fármaco. La posición docente honesta es que son dos miradas sobre un
+    mismo bucle: desinhibición glutamatérgica arriba, exceso dopaminérgico
+    abajo, y un estriado cuyas subdivisiones este atlas no puede resolver. Lo
+    que las imágenes fijan es el punto de llegada, no la causa.</p>
+
+  <footer>
+    <p><a href="index.html">Inicio</a> &middot;
+      <a href="somatotopy.html#circuits"><b>Reproducirlos sobre el cerebro</b></a>
+      &middot; <a href="https://amyleesterling.github.io/human-brain/circuits.html" target="_blank" rel="noopener">Los otros dieciséis circuitos (sitio original)</a> &middot;
+      <a href="somatotopy.html?inside=1">Estructuras profundas</a> &middot;
+      <a href="https://amyleesterling.github.io/human-brain/pain.html" target="_blank" rel="noopener">Dolor (sitio original)</a> &middot;
+      <a href="creditos.html">Citas y créditos</a></p>
+    <p>Extensión de psiquiatría curada para la enseñanza en una carrera de
+      especialistas en psiquiatría. Construida sobre
+      <a href="https://github.com/amyleesterling/human-brain">human-brain</a>
+      de <a href="https://x.com/amyneurons">Amy Sterling</a>, código MIT.
+      Atlas de tractografía HCP1065 (Yeh 2022, CC-BY-SA 4.0); parcelas
+      HCP-MMP1 (Glasser et al. 2016); mallas profundas Melbourne Subcortex
+      Atlas S1 (Tian et al. 2020). Imágenes de atlas promedio con fines
+      docentes, no material de uso clínico.</p>
+  </footer>
+</main>
+<script>
+(async () => {
+  const status = document.querySelector("[data-status]");
+  const esc = (t) => String(t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  try {
+    const d = await fetch("psychiatry-chains.json").then((r) => {
+      if (!r.ok) throw new Error("falta el archivo de circuitos");
+      return r.json();
+    });
+    const LABEL = { measured: "medidos", association: "asociación",
+      schematic: "esquemáticos" };
+    const mixOf = (c) => {
+      const n = { measured: 0, association: 0, schematic: 0 };
+      for (const h of c.hops) n[h.evidence] = (n[h.evidence] || 0) + 1;
+      return ["measured", "association", "schematic"]
+        .filter((k) => n[k])
+        .map((k) => `${n[k]} ${LABEL[k]}`)
+        .join(" &middot; ");
+    };
+    const DASH = { measured: "", association: "7 5", schematic: "2 6" };
+    const rail = (c) => {
+      const n = c.stages.length, W = 640, y = 26;
+      const x = (i) => n > 1 ? 16 + (i * (W - 32)) / (n - 1) : W / 2;
+      const segs = [];
+      for (let i = 1; i < n; i++) {
+        const hop = c.hops.find((h) => h.to === i);
+        const ev = hop ? hop.evidence : "schematic";
+        segs.push(`<line x1="${x(i - 1).toFixed(1)}" y1="${y}" ` +
+          `x2="${x(i).toFixed(1)}" y2="${y}" stroke="#7ABAF6" ` +
+          `stroke-width="${ev === "measured" ? 2.4 : 1.6}" ` +
+          `stroke-opacity="${ev === "measured" ? 0.9 : 0.55}"` +
+          (DASH[ev] ? ` stroke-dasharray="${DASH[ev]}"` : "") + `/>`);
+      }
+      const dots = c.stages.map((s, i) =>
+        `<circle cx="${x(i).toFixed(1)}" cy="${y}" r="3.4" fill="#BFE0FF">` +
+        `<title>${esc(s.label)}</title></circle>` +
+        `<text x="${x(i).toFixed(1)}" y="${y + 18}" text-anchor="middle" ` +
+        `font-size="9" fill="#666E7C">${i + 1}</text>`).join("");
+      return `<svg class="rail" viewBox="0 0 ${W} 52" aria-hidden="true">` +
+        segs.join("") + dots +
+        `<circle class="px" r="4" fill="#EAF6FF" ` +
+        `style="offset-path:path('M ${x(0).toFixed(1)} ${y} L ` +
+        `${x(n - 1).toFixed(1)} ${y}');--dur:${(n * 1.4).toFixed(1)}s;` +
+        `filter:drop-shadow(0 0 5px #7ABAF6)"/></svg>`;
+    };
+    document.querySelector("[data-list]").innerHTML = d.chains.map((c) => {
+      const tiers = new Set(c.hops.map((h) => h.evidence));
+      return `<div class="chain" data-id="${esc(c.id)}"
+        data-measured="${tiers.has("measured") ? 1 : 0}"
+        data-association="${tiers.has("measured") || tiers.has("association") ? 1 : 0}">
+        <h3>${esc(c.name)}</h3>
+        <span class="mix">${c.stages.length} estaciones &middot; ${mixOf(c)}</span>
+        ${rail(c)}
+        <p class="story">${esc(c.story)}</p>
+        <p class="path"><b>El recorrido:</b> ${
+          c.stages.map((s) => esc(s.label)).join(" &rarr; ")}</p>
+        <a class="play" href="somatotopy.html?walk=${encodeURIComponent(c.id)}">
+          &#9654;&nbsp; Reproducirlo sobre el cerebro</a>
+        <details class="never">
+          <summary>Qué no afirma esto, y en qué se apoya</summary>
+          <ul>${c.never.map((n) => `<li>${esc(n)}</li>`).join("")}</ul>
+          <ol class="cites">${c.citations.map((r) =>
+            `<li>${esc(r.ref)}. <a href="https://doi.org/${
+              encodeURI(r.doi)}" target="_blank" rel="noopener">doi:${
+              esc(r.doi)}</a></li>`).join("")}</ol>
+        </details>
+      </div>`;
+    }).join("");
+
+    /* filtro de evidencia: atenúa las cadenas sin nada en el nivel elegido */
+    const btns = document.querySelectorAll(".filter button");
+    const apply = (tier) => {
+      document.querySelectorAll(".chain").forEach((el) => {
+        const keep = tier === "all" || el.dataset[tier] === "1";
+        el.classList.toggle("muted", !keep);
+      });
+      btns.forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.tier === tier)));
+    };
+    btns.forEach((b) => b.addEventListener("click", () => apply(b.dataset.tier)));
+
+    if (window.IntersectionObserver) {
+      const io = new IntersectionObserver((es) => {
+        for (const e of es) e.target.classList.toggle("live", e.isIntersecting);
+      }, { threshold: 0.25 });
+      document.querySelectorAll(".chain").forEach((el) => io.observe(el));
+    } else {
+      document.querySelectorAll(".chain").forEach((el) =>
+        el.classList.add("live"));
+    }
+    status.hidden = true;
+  } catch (e) {
+    status.textContent = "No se pudieron cargar los circuitos: " + e.message +
+      ". También se reproducen desde somatotopy.html#circuits.";
+  }
+})();
+</script>
+</body>
+</html>

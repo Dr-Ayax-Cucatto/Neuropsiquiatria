@@ -1,0 +1,220 @@
+{
+ "citation": "Najdenovska E, Aleman-Gomez Y, Battistella G, Descoteaux M, Hagmann P, Jacquemont S, Maeder P, Thiran J-P, Fornari E, Bach Cuadra M. In-vivo probabilistic atlas of human thalamic nuclei based on diffusion weighted magnetic resonance imaging. Scientific Data 5:180270 (2018).",
+ "doi": "10.1038/sdata.2018.270",
+ "source": "https://doi.org/10.5281/zenodo.1405484",
+ "licence": "CC BY-SA 4.0",
+ "evidence": "measured",
+ "method": "seven thalamic groups per hemisphere clustered from diffusion-weighted MRI of Human Connectome Project adults; maximum-likelihood volume, 1 mm isotropic, meshed with marching cubes and Taubin smoothed",
+ "unresolved": [
+  "the lateral geniculate body (vision) and medial geniculate body (hearing), which sit at the underside of the thalamus and are too small for this clustering to separate",
+  "the intralaminar and midline nuclei, which project widely and matter for arousal",
+  "the reticular nucleus, the thin inhibitory shell wrapped around the outside"
+ ],
+ "space_note": "The atlas is in MNI ICBM 2009a nonlinear symmetric space and the whole-thalamus context surface is from the Melbourne atlas in the HCP variant of MNI152. Nothing is warped to bridge them: measured offsets are lh 2.8 mm, rh 1.1 mm. The two atlases disagree about the outer boundary, so the Melbourne surface is separately styled, independently toggleable context and must not be read as a matching nuclear boundary.",
+ "colour_note": "Colours are this site's, chosen to tell the groups apart, and carry no meaning from the atlas.",
+ "nuclei": [
+  {
+   "key": "PUL",
+   "name": "Pulvinar",
+   "colour": "#7EE0FF",
+   "text": "The big cushion at the back. Wired with parietal, temporal and visual cortex; in the textbooks it works on visual attention and on passing signals between cortical areas.",
+   "sides": {
+    "lh": {
+     "file": "PUL-lh.glb",
+     "centroid": [
+      -19.7,
+      -30.0,
+      2.8
+     ],
+     "volume_mm3": 1838,
+     "vertices": 1298
+    },
+    "rh": {
+     "file": "PUL-rh.glb",
+     "centroid": [
+      17.8,
+      -30.3,
+      3.3
+     ],
+     "volume_mm3": 2009,
+     "vertices": 1309
+    }
+   },
+   "mirror_mm": 1.9
+  },
+  {
+   "key": "AN",
+   "name": "Anterior",
+   "colour": "#6FBF9A",
+   "text": "The front tip, inside the fork of the internal medullary lamina. The memory circuit's relay: mammillary bodies in, cingulate cortex out.",
+   "sides": {
+    "lh": {
+     "file": "AN-lh.glb",
+     "centroid": [
+      -7.7,
+      -5.7,
+      2.5
+     ],
+     "volume_mm3": 1986,
+     "vertices": 1398
+    },
+    "rh": {
+     "file": "AN-rh.glb",
+     "centroid": [
+      7.6,
+      -5.4,
+      4.1
+     ],
+     "volume_mm3": 1869,
+     "vertices": 1363
+    }
+   },
+   "mirror_mm": 1.6
+  },
+  {
+   "key": "MD",
+   "name": "Mediodorsal",
+   "colour": "#E8B54A",
+   "text": "The medial mass, wired with prefrontal cortex. Association traffic rather than one sense: working memory, decisions, and the emotional colouring that arrives from the amygdala.",
+   "sides": {
+    "lh": {
+     "file": "MD-lh.glb",
+     "centroid": [
+      -6.5,
+      -17.1,
+      3.5
+     ],
+     "volume_mm3": 1995,
+     "vertices": 1304
+    },
+    "rh": {
+     "file": "MD-rh.glb",
+     "centroid": [
+      5.3,
+      -14.9,
+      2.8
+     ],
+     "volume_mm3": 1812,
+     "vertices": 1261
+    }
+   },
+   "mirror_mm": 2.2
+  },
+  {
+   "key": "VLD",
+   "name": "Ventral latero-dorsal",
+   "colour": "#C9A227",
+   "text": "Upper part of the ventral motor territory. In the textbooks this is where the cerebellum's correction signal arrives on its way to motor cortex.",
+   "sides": {
+    "lh": {
+     "file": "VLD-lh.glb",
+     "centroid": [
+      -16.0,
+      -20.4,
+      13.4
+     ],
+     "volume_mm3": 1725,
+     "vertices": 1251
+    },
+    "rh": {
+     "file": "VLD-rh.glb",
+     "centroid": [
+      14.7,
+      -22.2,
+      12.9
+     ],
+     "volume_mm3": 1600,
+     "vertices": 1289
+    }
+   },
+   "mirror_mm": 1.8
+  },
+  {
+   "key": "CL",
+   "name": "Central lateral, lateral posterior and medial pulvinar",
+   "colour": "#7ED0C0",
+   "text": "A composite group the clustering keeps together: deep medial territory next to the pulvinar. Broad cortical traffic rather than one labelled line.",
+   "sides": {
+    "lh": {
+     "file": "CL-lh.glb",
+     "centroid": [
+      -11.3,
+      -27.3,
+      5.7
+     ],
+     "volume_mm3": 1437,
+     "vertices": 1278
+    },
+    "rh": {
+     "file": "CL-rh.glb",
+     "centroid": [
+      8.6,
+      -24.6,
+      4.6
+     ],
+     "volume_mm3": 1253,
+     "vertices": 1153
+    }
+   },
+   "mirror_mm": 2.7
+  },
+  {
+   "key": "VA",
+   "name": "Ventral anterior",
+   "colour": "#9A86D8",
+   "text": "The front of the motor territory. The basal ganglia's output lands here, and premotor and supplementary motor cortex read it.",
+   "sides": {
+    "lh": {
+     "file": "VA-lh.glb",
+     "centroid": [
+      -11.2,
+      -9.7,
+      11.6
+     ],
+     "volume_mm3": 1986,
+     "vertices": 1348
+    },
+    "rh": {
+     "file": "VA-rh.glb",
+     "centroid": [
+      11.1,
+      -11.1,
+      12.4
+     ],
+     "volume_mm3": 1857,
+     "vertices": 1351
+    }
+   },
+   "mirror_mm": 1.4
+  },
+  {
+   "key": "VLV",
+   "name": "Ventral latero-ventral",
+   "colour": "#5FA8E0",
+   "text": "The lower ventral territory, sitting where the body-sense and motor relays meet. The classical ventral posterior nuclei, the touch relay to S1, fall inside this part of the mass; this atlas does not draw them as their own group.",
+   "sides": {
+    "lh": {
+     "file": "VLV-lh.glb",
+     "centroid": [
+      -17.4,
+      -18.5,
+      1.6
+     ],
+     "volume_mm3": 1446,
+     "vertices": 1130
+    },
+    "rh": {
+     "file": "VLV-rh.glb",
+     "centroid": [
+      17.0,
+      -18.1,
+      2.2
+     ],
+     "volume_mm3": 1441,
+     "vertices": 1131
+    }
+   },
+   "mirror_mm": 0.6
+  }
+ ]
+}

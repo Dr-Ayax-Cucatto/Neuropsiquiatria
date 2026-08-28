@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sensorimotor map | Cortex map</title>
+<meta name="description" content="M1, S1 and the rest of the sensorimotor cortex, painted onto the HCP group-average brain from the same 360-region atlas neurosurgeons and neuroscientists argue about. Click any area and see what it is.">
+<meta property="og:title" content="Sensorimotor map: where movement and touch live on your cortex">
+<meta property="og:description" content="Primary motor and somatosensory cortex, painted from a real 360-region atlas. Click the brain and it tells you what you hit.">
+<meta property="og:url" content="https://amyleesterling.github.io/human-brain/somatotopy.html">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://amyleesterling.github.io/human-brain/assets/og/somatotopy.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A wireframe human brain with measured white-matter cables glowing through it">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://amyleesterling.github.io/human-brain/assets/og/somatotopy.jpg">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="panel-surface.css">
+<link rel="stylesheet" href="holobar.css">
+<script type="importmap">
+{"imports":{"three":"./three.module.min.js","three/addons/":"./"}}
+</script>
+<style>
+  :root {
+    --ink:#EFF2F7; --dim:#9AA2B1; --faint:#666E7C; --ground:#07080B;
+    --panel:#0F1218; --line:#1D222B; --edge:#4A5568; --accent:#3E96F0;
+  }
+  * { box-sizing:border-box; }
+  /* Windows draws a light scrollbar by default, which on a near black page
+     reads as a bright bar. Firefox takes scrollbar-color, WebKit needs the
+     pseudo elements. */
+  * { scrollbar-color: #2A313D transparent; scrollbar-width: thin; }
+  ::-webkit-scrollbar { width:11px; height:11px; }
+  ::-webkit-scrollbar-track { background:transparent; }
+  ::-webkit-scrollbar-thumb { background:#252C38; border-radius:6px;
+    border:2px solid transparent; background-clip:content-box; }
+  ::-webkit-scrollbar-thumb:hover { background:#39424f; background-clip:content-box; }
+
+  body { margin:0; background:var(--ground); color:var(--ink);
+    font:400 17px/1.7 ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif;
+    -webkit-text-size-adjust:100%; overflow-x:hidden; }
+  .wrap { max-width:820px; margin:0 auto; padding:clamp(26px,5vw,48px) clamp(16px,5vw,32px) 20px; }
+  .wide { max-width:1240px; margin:0 auto; padding:0 clamp(12px,3vw,28px); }
+  h1 { margin:0 0 8px; font-size:clamp(22px,4.8vw,32px); font-weight:500;
+    letter-spacing:-.015em; text-wrap:balance; }
+  h2 { margin:48px 0 12px; font-size:13px; font-weight:500; letter-spacing:.12em;
+    text-transform:uppercase; color:var(--faint); }
+  p { margin:0 0 15px; }
+  a { color:var(--accent); }
+  code { font:400 .88em/1 ui-monospace,Consolas,monospace; color:#b9c6d6; }
+  .lede { color:var(--dim); font-size:15.5px; }
+  .note { font-size:14.5px; color:var(--dim); border-left:2px solid var(--line);
+    padding:2px 0 2px 16px; margin:22px 0; }
+  .note b { color:var(--ink); font-weight:500; }
+
+  .stage { display:grid; grid-template-columns:minmax(0,1fr) 292px; gap:18px;
+    align-items:start; margin:20px 0 0; }
+  @media (max-width:900px){ .stage { grid-template-columns:minmax(0,1fr); } }
+  .box { background:#090B10; border:1px solid var(--line); border-radius:6px;
+    overflow:hidden; position:relative; }
+  /* Boot order: the light bridge leads, everything else follows. While
+     .booting, the box is a dark slab with only the loading chip; the
+     class drops the instant the beam starts and the contents fade in
+     under the moving light. */
+  .box > :not(.bootload) { transition:opacity .55s ease; }
+  .box.booting { border-color:transparent; }
+  .box.booting > :not(.bootload) { opacity:0; }
+  .bootload { position:absolute; top:13px; left:50%;
+    transform:translateX(-50%); z-index:4; display:flex; flex-direction:column;
+    align-items:center; gap:7px; pointer-events:none;
+    font:500 10px/1 ui-monospace,Consolas,monospace; letter-spacing:.34em;
+    text-transform:uppercase; color:#9fd0ff; text-indent:.34em;
+    animation:bl-pulse 1.15s ease-in-out infinite;
+    transition:opacity .3s ease; }
+  .box:not(.booting) .bootload { opacity:0; visibility:hidden; }
+  .bootload i { display:block; width:74px; height:2px; overflow:hidden;
+    background:rgba(122,186,246,.14); border-radius:2px; position:relative; }
+  .bootload i::after { content:""; position:absolute; top:0; bottom:0;
+    width:26px; border-radius:2px;
+    background:linear-gradient(90deg, transparent,
+      rgba(158,208,255,.95), transparent);
+    animation:bl-scan 1.05s cubic-bezier(.45,.05,.55,.95) infinite; }
+  @keyframes bl-scan {
+    from { left:-26px; } to { left:74px; } }
+  @keyframes bl-pulse {
+    0%, 100% { opacity:.55; } 50% { opacity:1; } }
+  @media (prefers-reduced-motion: reduce) {
+    .bootload, .bootload i::after { animation:none; } }
+  .box .canvas { height:min(66vh,600px); min-height:340px; width:100%; }
+  .ctl { border-top:1px solid var(--line); padding:13px clamp(13px,3vw,18px) 15px; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:7px 12px; margin:0 0 9px; }
+  .lab { font-size:10px; letter-spacing:.16em; text-transform:uppercase;
+    color:var(--faint); min-width:56px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; }
+  .tabs button { appearance:none; background:transparent; color:var(--dim);
+    border:1px solid var(--line); border-radius:999px; padding:5px 13px;
+    font:inherit; font-size:13px; cursor:pointer;
+    transition:color .15s,border-color .15s,background .15s; }
+  .tabs button:hover { color:var(--ink); border-color:var(--edge); }
+  .tabs button[aria-selected="true"] { color:#cfe6ff;
+    border-color:rgba(122,186,246,.55); background:rgba(62,150,240,.10); }
+  .rinfo { font-size:13px; color:var(--dim); margin:6px 0 0; }
+  .rinfo b { color:var(--ink); font-weight:500; }
+  .rinfo .pick { color:var(--faint); }
+
+  .side { background:#090B10; border:1px solid var(--line); border-radius:12px;
+    padding:16px; }
+  .side h3 { margin:0 0 4px; font-size:14px; font-weight:500; color:var(--ink);
+    display:flex; align-items:center; gap:8px; }
+  .side h3 s { width:11px; height:11px; border-radius:3px; flex:none;
+    text-decoration:none; display:inline-block; }
+  .side p { font-size:12.5px; color:var(--dim); margin:8px 0 0; }
+  .side p.side { color:var(--faint); font-size:11.5px; margin:2px 0 0; }
+  .side p.badge { font-size:11px; color:var(--faint); letter-spacing:.04em;
+    border-top:1px solid var(--line); padding-top:8px; margin-top:10px; }
+  .legend { display:flex; flex-wrap:wrap; gap:5px; margin:0 0 12px; }
+  .legend .lg { appearance:none; display:inline-flex; align-items:center; gap:6px;
+    background:transparent; color:var(--dim); border:1px solid var(--line);
+    border-radius:999px; padding:3px 10px 3px 7px; font:inherit; font-size:12px;
+    cursor:pointer; transition:color .15s,border-color .15s; }
+  .legend .lg:hover { color:var(--ink); border-color:var(--edge); }
+  .legend .lg[aria-pressed="true"] { color:#cfe6ff; border-color:rgba(122,186,246,.55); }
+  .legend .lg s { width:9px; height:9px; border-radius:2px; text-decoration:none;
+    display:inline-block; flex:none; }
+  .caveat { font-size:11.5px; color:var(--faint); border-top:1px solid var(--line);
+    margin:14px 0 0; padding:10px 0 0; }
+
+  /* The label that follows the pointer, or pins where a finger tapped. */
+  .brain-tip { position:absolute; z-index:3; pointer-events:none;
+    transform:translate(-50%, calc(-100% - 12px));
+    background:rgba(9,11,16,.94); border:1px solid var(--edge);
+    border-radius:7px; padding:4px 10px; font-size:12px; color:var(--dim);
+    white-space:nowrap; display:flex; align-items:center; gap:6px; }
+  .brain-tip b { color:var(--ink); font-weight:500; }
+  .brain-tip s { width:8px; height:8px; border-radius:2px;
+    text-decoration:none; display:inline-block; flex:none; }
+  /* display:flex on the base rule would defeat [hidden] silently; spell the
+     override out, per the lesson scifi-ui documents about exactly this trap. */
+  .brain-tip[hidden] { display:none; }
+
+  /* The detail card sits immediately below the brain, a holopanel that
+     boots when a new area lands (surface from vendor/scifi-ui). */
+  .undercard { margin:10px clamp(10px,2vw,14px) 12px;
+    padding:13px clamp(14px,3vw,18px) 6px; }
+  .undercard h3 { margin:0 0 2px; font-size:15px; font-weight:500;
+    color:var(--ink); display:flex; align-items:center; gap:8px; }
+  .undercard h3 s { width:11px; height:11px; border-radius:3px; flex:none;
+    text-decoration:none; display:inline-block; }
+  .undercard p { font-size:13px; color:var(--dim); margin:6px 0 8px;
+    max-width:680px; }
+  .undercard p b { color:var(--ink); font-weight:500; }
+  .undercard p.why { color:#cfe6ff; border-left:2px solid rgba(122,186,246,.55);
+    padding-left:12px; margin:2px 0 12px; }
+  .undercard p.side { display:inline-block;
+    font:500 10.5px/1.7 ui-monospace,Consolas,monospace;
+    letter-spacing:.13em; text-transform:uppercase; color:#9fd0ff;
+    border:1px solid rgba(122,186,246,.35); border-radius:8px;
+    padding:4px 12px; margin:7px 0 2px; background:rgba(62,150,240,.06); }
+  .undercard p.badge { font-size:11px; color:var(--faint);
+    letter-spacing:.04em; margin:4px 0 8px; }
+
+  /* Sentences that drive the canvas: the phrase about a place selects
+     the place. */
+  .pv { appearance:none; background:transparent; border:none; padding:0;
+    margin:0; font:inherit; color:var(--accent); cursor:pointer;
+    border-bottom:1px dashed rgba(62,150,240,.55); }
+  .pv:hover { color:#7ec0ff; border-bottom-color:#7ec0ff; }
+  /* Canvas chips in the targeting-overlay grammar: corner brackets and a
+     gradient fade, never a closed box (per the scifi-ui hud idiom). */
+  .nbrains, .foldlab { position:relative; z-index:2; pointer-events:none;
+    font:500 10px/1.5 ui-monospace,Consolas,monospace; letter-spacing:.12em;
+    text-transform:uppercase; padding:8px 14px; }
+  .nbrains i { position:absolute; width:11px; height:11px;
+    border:1px solid rgba(196,228,255,.55); }
+  .nbrains i.tl { top:0; left:0; border-right:0; border-bottom:0; }
+  .nbrains i.tr { top:0; right:0; border-left:0; border-bottom:0; }
+  .nbrains i.bl { bottom:0; left:0; border-right:0; border-top:0; }
+  .nbrains i.br { bottom:0; right:0; border-left:0; border-top:0; }
+  .foldlab { border-left:2px solid rgba(122,186,246,.5); }
+  .dockt { position:absolute; z-index:2; left:0; right:0; top:0;
+    display:flex; align-items:flex-start; justify-content:space-between;
+    gap:10px; padding:12px; pointer-events:none; }
+  .dockt .btnstack { pointer-events:auto; }
+  .docktl { display:flex; flex-direction:column; align-items:flex-start;
+    gap:8px; min-width:0; pointer-events:none; }
+  /* On a phone the top-left corner belongs to the picked region: name,
+     the card's stat line, and a jump down to the full description. The
+     brains count yields the corner while a pick is active. */
+  .picklab { display:none; }
+  @media (max-width:560px) {
+    .picklab { display:flex; flex-direction:column; align-items:flex-start;
+      gap:2px; z-index:2; padding:8px 14px; max-width:100%;
+      border-left:2px solid rgba(122,186,246,.5); pointer-events:none;
+      background:linear-gradient(135deg, rgba(62,150,240,.12),
+        rgba(9,11,16,0) 72%); }
+    .picklab[hidden] { display:none; }
+    .picklab b { font-size:15px; font-weight:600; color:#e8f1fb;
+      line-height:1.25; }
+    .picklab span { font:500 9.5px/1.5 ui-monospace,Consolas,monospace;
+      letter-spacing:.12em; text-transform:uppercase; color:#9fd0ff;
+      display:block; }
+    .picklab span:empty { display:none; }
+    /* same grammar as the mode buttons, one size down */
+    .pickjump { appearance:none; font:inherit; font-size:11px;
+      cursor:pointer; pointer-events:auto; color:#cfe6ff;
+      background:rgba(9,11,16,.82);
+      border:1px solid rgba(122,186,246,.4); border-radius:6px;
+      padding:4px 10px; margin-top:6px; }
+    .canvas.haspick .nbrains { display:none; }
+  }
+  .nbrains { color:#9fd0ff;
+    background:linear-gradient(135deg, rgba(62,150,240,.12), rgba(9,11,16,0) 72%); }
+  .nbrains b { display:block; font-size:17px; letter-spacing:.04em;
+    color:#cfe6ff; font-weight:600; }
+  .nbrains span { display:block; color:var(--faint); letter-spacing:.08em; }
+  @media (max-width:560px){ .nbrains span { display:none; } }
+  .foldlab { font-size:11px; color:#ffd9a0;
+    background:linear-gradient(135deg, rgba(255,196,107,.10), rgba(9,11,16,0) 72%); }
+  .foldlab i { border-color:rgba(255,196,107,.55); }
+  .foldlab[hidden] { display:none; }
+  .skulllab { color:#d8cfbe; border-left-color:rgba(216,207,190,.5);
+    background:linear-gradient(135deg, rgba(216,207,190,.10),
+      rgba(9,11,16,0) 72%); white-space:nowrap; max-width:100%;
+    text-align:center; }
+  @media (max-width:560px) { .skulllab { white-space:normal; } }
+  /* The bottom HUD dock: one flex column pinned to the canvas foot.
+     Units join the flow when shown and give their space back when
+     hidden, so they scale and stack in context instead of overlapping.
+     Full-width units (skull chip, hint) span the column; the row splits
+     into a left cell (fader, fold label) and a right cell (conn and
+     walk chips). The dock itself never eats pointer events. */
+  .dockb { position:absolute; z-index:2; left:0; right:0; bottom:0;
+    display:flex; flex-direction:column; align-items:center; gap:7px;
+    padding:0 14px 12px; pointer-events:none; }
+  .dockb .skulllab { order:1; }
+  .dockrow { order:2; width:100%; display:flex; align-items:flex-end;
+    justify-content:space-between; gap:10px; pointer-events:none; }
+  .dockb .hint { order:3; }
+  .dockl, .dockr { display:flex; flex-direction:column; gap:7px;
+    min-width:0; pointer-events:none; }
+  /* the fader is rigid, so its cell never shrinks; the chip cell takes
+     all the squeeze and its text wraps inside it */
+  .dockl { align-items:flex-start; flex:0 0 auto; }
+  .dockr { align-items:flex-end; margin-left:auto; flex:0 1 auto; }
+  .dockr > * { max-width:100%; }
+  .hudfade { position:relative; z-index:2;
+    font:500 10px/1.5 ui-monospace,Consolas,monospace; letter-spacing:.12em;
+    text-transform:uppercase; color:#9fd0ff; padding:7px 13px;
+    display:flex; align-items:center; gap:9px;
+    background:linear-gradient(135deg, rgba(62,150,240,.10), rgba(9,11,16,0) 72%); }
+  .hudfade[hidden] { display:none; }
+  .hudfade { border-left:2px solid rgba(122,186,246,.5); }
+  .hudfade input { appearance:none; width:330px; height:18px;
+    background:transparent; cursor:pointer; pointer-events:auto; }
+  .hudfade input::-webkit-slider-runnable-track { height:2px;
+    background:linear-gradient(90deg, rgba(122,186,246,.15),
+      rgba(122,186,246,.55)); }
+  .hudfade input::-webkit-slider-thumb { appearance:none; width:12px;
+    height:12px; border-radius:50%; margin-top:-5px; background:#0D1420;
+    border:1px solid rgba(122,186,246,.85);
+    box-shadow:0 0 8px rgba(62,150,240,.55); }
+  .hudfade input::-moz-range-track { height:2px;
+    background:rgba(122,186,246,.35); }
+  .hudfade input::-moz-range-thumb { width:11px; height:11px;
+    border-radius:50%; background:#0D1420;
+    border:1px solid rgba(122,186,246,.85); }
+
+  .circgal { display:flex; flex-wrap:wrap; gap:8px; }
+  .circgal .cg { appearance:none; font:inherit; font-size:13px;
+    text-align:left; cursor:pointer; color:var(--dim);
+    border:1px solid var(--line); border-radius:8px; padding:8px 13px;
+    background:#0B0F16; max-width:300px;
+    transition:color .15s, border-color .15s; }
+  .circgal .cg:hover { color:var(--ink); border-color:var(--edge); }
+  .circgal .cg b { display:block; color:var(--ink); font-weight:500;
+    font-size:12.5px; }
+  .circgal .cg span { font-size:10.5px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--faint); }
+
+  .stepbtn { appearance:none; font:inherit; color:#cfe6ff;
+    background:transparent; border:1px solid rgba(122,186,246,.45);
+    border-radius:4px; padding:0 8px; margin:0 3px; cursor:pointer;
+    pointer-events:auto; font-size:13px; line-height:1.5; }
+  .stepbtn:disabled { opacity:.35; cursor:default; }
+  .stepbtn:hover:not(:disabled) { background:rgba(62,150,240,.16); }
+  .walklab { pointer-events:auto; }
+  .walklab, .connlab { color:#9fd0ff;
+    border-left:0; border-right:2px solid rgba(122,186,246,.5);
+    background:linear-gradient(225deg, rgba(62,150,240,.12), rgba(9,11,16,0) 72%); }
+  .revealing { animation:chip-clip .38s cubic-bezier(.22,.61,.36,1) both; }
+  @keyframes chip-clip {
+    from { clip-path:inset(0 0 0 100%); }
+    to   { clip-path:inset(0 0 0 0); } }
+  .sweepbar { position:absolute; top:-1px; bottom:-1px; right:0; width:2px;
+    background:rgba(191,224,255,.85); box-shadow:0 0 6px rgba(122,186,246,.6);
+    animation:chip-sweep .38s cubic-bezier(.22,.61,.36,1) both; }
+  @keyframes chip-sweep {
+    from { right:0; opacity:0; }
+    35%  { opacity:1; }
+    to   { right:calc(100% - 2px); opacity:1; } }
+  .revealing-l { animation:chip-clip-l .38s cubic-bezier(.22,.61,.36,1) both; }
+  @keyframes chip-clip-l {
+    from { clip-path:inset(0 100% 0 0); }
+    to   { clip-path:inset(0 0 0 0); } }
+  .sweepbar-l { right:auto; left:0; animation-name:chip-sweep-l; }
+  @keyframes chip-sweep-l {
+    from { left:0; opacity:0; }
+    35%  { opacity:1; }
+    to   { left:calc(100% - 2px); opacity:1; } }
+  .allbtn { position:relative; }
+  .sweepdot { position:fixed; width:2px; height:2px; border-radius:50%;
+    background:#bfe0ff; pointer-events:none; z-index:100000;
+    animation:dot-drift .55s ease-out both; }
+  @keyframes dot-drift {
+    from { opacity:.45; transform:translate(0, 0); }
+    to   { opacity:0; transform:translate(var(--dx), var(--dy)); } }
+  /* materialize: particles converge while the control sharpens in */
+  .sweepdot.dotin { animation:dot-converge .5s ease-in-out both; }
+  @keyframes dot-converge {
+    from { opacity:0; transform:translate(0, 0); }
+    40%  { opacity:.35; }
+    to   { opacity:0; transform:translate(var(--dx), var(--dy)); } }
+  .materializing { animation:mat-in .42s cubic-bezier(.22,.61,.36,1) both; }
+  @keyframes mat-in {
+    from { opacity:0; transform:translateY(4px); }
+    to   { opacity:1; transform:none; } }
+  /* the brains panel unzips from its corner brackets: across x, then
+     down y; the bracket zone leads the opening */
+  .nbrains.unzipping { animation:unzip .55s cubic-bezier(.22,.61,.36,1) both; }
+  @keyframes unzip {
+    0%   { clip-path:inset(0 calc(100% - 16px) calc(100% - 16px) 0);
+           opacity:0; }
+    45%  { clip-path:inset(0 0 calc(100% - 16px) 0); opacity:1; }
+    100% { clip-path:inset(0 0 0 0); } }
+  .walklab i, .connlab i { border-color:rgba(122,186,246,.55); }
+  .walklab.haswalk { display:flex; flex-direction:column; align-items:center;
+    gap:6px; min-width:230px;
+    /* no slab: a soft glow anchored in the corner, fading into the
+       canvas, so the control reads as part of the visualization */
+    border-right:0;
+    background:radial-gradient(120% 130% at 100% 100%,
+      rgba(62,150,240,.16), rgba(9,11,16,0) 72%); }
+  .walklab.haswalk i { display:none; }
+  .walklab.haswalk[hidden] { display:none; }
+  .wplay { appearance:none; font:inherit; cursor:pointer;
+    pointer-events:auto; color:#dff0ff; background:rgba(62,150,240,.16);
+    border:1px solid rgba(122,186,246,.65); border-radius:5px;
+    font-size:13px; line-height:1; padding:6px 16px;
+    box-shadow:0 0 10px rgba(62,150,240,.35); }
+  .wplay:hover { background:rgba(62,150,240,.3); }
+  .walklab .holobar { width:210px; pointer-events:auto; }
+  .wmeta { text-align:center; max-width:250px; }
+  /* The phone strip: the sixteen walks as a swipe row directly under the
+     canvas, because on a phone the full gallery is a long scroll away. */
+  .circstrip { display:none; }
+  @media (max-width:900px) {
+    .circstrip { display:flex; gap:7px; overflow-x:auto;
+      -webkit-overflow-scrolling:touch; padding:9px 10px;
+      border-top:1px solid var(--line); }
+    /* the strip lives outside .circgal, so it needs the full chip
+       styling of its own; without it iOS paints default white pills */
+    .circstrip .cg { flex:none; font:inherit; font-size:12px;
+      padding:6px 11px; border-radius:999px; max-width:none;
+      appearance:none; cursor:pointer; color:var(--dim);
+      border:1px solid var(--line); background:#0B0F16;
+      transition:color .15s, border-color .15s; }
+    .circstrip .cg:hover { color:var(--ink); border-color:var(--edge); }
+    /* the mode buttons belong in the top right corner, so the dock
+       stays a row and the left cell takes the squeeze; the buttons
+       also shrink so they cover less of the brain */
+    .dockt { padding:10px; gap:8px; }
+    .docktl { max-width:52%; }
+    .dockt .allbtn { font-size:12px; padding:5px 10px; }
+    .dockt .hudtog { width:24px; height:24px; font-size:12px; }
+  }
+  /* On narrow canvases the corner labels collide with the fader: the
+     conn and walk chips rise above it and cap their width, and the
+     fader's rail shortens so the two corners never meet. */
+  @media (max-width:560px) {
+    /* the bottom row stacks: full-width fader, then full-width chips,
+       so neither side can crush the other into a one-word column */
+    .dockrow { flex-direction:column; align-items:stretch; gap:7px; }
+    .dockl { align-items:flex-start; }
+    .dockr { align-items:flex-end; margin-left:0; }
+    .walklab, .connlab { max-width:100%; font-size:9.5px; }
+    /* during a walk the chip stretches across the dock, readable at
+       the canvas foot, and the fader steps aside */
+    .walklab.haswalk { align-self:stretch; max-width:none;
+      background:rgba(9,11,16,.85); border:1px solid var(--line);
+      border-radius:8px; padding:9px 10px; }
+    .canvas.walking .dockrow { width:100%; }
+    .canvas.walking .dockr { flex:1; margin-left:0; }
+    .canvas.walking .hudfade { display:none; }
+    .hudfade input { width:190px; }
+    /* a taller stage fits a portrait screen better and clears room for
+       the control stack */
+    .box .canvas { height:min(78vh,640px); }
+  }
+  .deepkey { display:flex; flex-direction:column; gap:3px; align-items:stretch;
+    background:rgba(9,11,16,.86); border:1px solid rgba(122,186,246,.3);
+    border-radius:6px; padding:7px; backdrop-filter:blur(3px); }
+  .deepkey[hidden] { display:none; }
+  .deepkey button { appearance:none; font:inherit; font-size:12px;
+    cursor:pointer; color:var(--dim); background:transparent; border:0;
+    border-radius:4px; padding:3px 8px; text-align:left;
+    display:flex; align-items:center; gap:8px; }
+  .deepkey button:hover { color:var(--ink); background:rgba(62,150,240,.14); }
+  .deepkey s { width:10px; height:10px; border-radius:3px; flex:none;
+    text-decoration:none; display:inline-block; }
+  .hint { white-space:nowrap; pointer-events:none;
+    font-size:11px; letter-spacing:.08em; color:var(--faint);
+    background:rgba(9,11,16,.6); border-radius:999px; padding:4px 13px;
+    transition:opacity .7s; }
+  .hint.gone { opacity:0; }
+  .side[hidden] { display:none; }
+
+  /* The mode controls, in the targeting-overlay grammar: a column that
+     closes up when a button stands down. */
+  .btnstack { position:relative; z-index:2;
+    display:flex; flex-direction:column; align-items:flex-end; gap:8px; }
+  .btnstack button[hidden] { display:none; }
+  /* the collapse caret rides immediately right of the top button */
+  .hudtog { appearance:none; cursor:pointer; font:inherit; width:27px;
+    height:27px; padding:0; line-height:1; font-size:14px; color:#9fd0ff;
+    border:1px solid rgba(122,186,246,.35); border-radius:6px;
+    background:rgba(9,11,16,.82); position:absolute; top:3px; right:0;
+    transition:transform .25s ease; }
+  .hudtog.closed { transform:rotate(180deg); }
+  .hudtog:hover { border-color:rgba(122,186,246,.7); }
+  /* only the FIRST visible button steps aside for the caret (margin set
+     by syncCaret in js); the rows below keep the full width and align
+     flush right with it */
+  .btnstack.collapsed > *:not(.hudtog) { display:none; }
+  /* dark until the boot beam passes this element's height */
+  .prebuild { opacity:0; }
+  .allbtn { appearance:none; cursor:pointer; font:inherit; font-size:13px;
+    color:#cfe6ff; border:1px solid rgba(122,186,246,.4); border-radius:6px;
+    padding:7px 15px; background:rgba(9,11,16,.82);
+    /* no backdrop-filter: iOS composites it white over WebGL, and the
+       materialize filter animation made it worse */
+    transition:border-color .15s, background .15s, color .15s; }
+  .allbtn:hover { border-color:rgba(122,186,246,.8);
+    background:rgba(62,150,240,.14); }
+  .allbtn[aria-pressed="true"] { color:var(--ink);
+    background:rgba(62,150,240,.2); }
+  /* the press: a quick dip and a ring of light that breathes out */
+  .allbtn:active, .hudtog:active { transform:scale(.965); }
+  .pressed { animation:btn-press .45s ease-out; }
+  @keyframes btn-press {
+    0%   { box-shadow:0 0 0 0 rgba(122,186,246,.55); }
+    100% { box-shadow:0 0 0 9px rgba(122,186,246,0); } }
+
+  [data-swalk] { appearance:none; font:inherit; font-size:12.5px;
+    color:var(--dim); background:#0B0F16; border:1px solid var(--line);
+    border-radius:8px; padding:5px 10px; max-width:min(420px, 62vw); }
+  [data-swalk]:hover { border-color:var(--edge); color:var(--ink); }
+  .walkgo { appearance:none; background:transparent; color:#cfe6ff;
+    border:1px solid rgba(122,186,246,.55); border-radius:999px;
+    padding:4px 15px; font:inherit; font-size:12.5px; cursor:pointer; }
+  .walkgo:hover { background:rgba(62,150,240,.12); }
+
+  /* The surface fader, in the HUD language: a hairline rail, a lit thumb. */
+  [data-sopacity] { appearance:none; width:170px; height:22px;
+    background:transparent; cursor:pointer; }
+  [data-sopacity]::-webkit-slider-runnable-track { height:2px;
+    background:linear-gradient(90deg, rgba(122,186,246,.15),
+      rgba(122,186,246,.55)); border-radius:1px; }
+  [data-sopacity]::-webkit-slider-thumb { appearance:none; width:13px;
+    height:13px; border-radius:50%; margin-top:-5.5px;
+    background:#0D1420; border:1px solid rgba(122,186,246,.85);
+    box-shadow:0 0 8px rgba(62,150,240,.55); }
+  [data-sopacity]::-moz-range-track { height:2px;
+    background:linear-gradient(90deg, rgba(122,186,246,.15),
+      rgba(122,186,246,.55)); border-radius:1px; }
+  [data-sopacity]::-moz-range-thumb { width:12px; height:12px;
+    border-radius:50%; background:#0D1420;
+    border:1px solid rgba(122,186,246,.85);
+    box-shadow:0 0 8px rgba(62,150,240,.55); }
+
+  footer { border-top:1px solid var(--line); color:var(--faint); font-size:13.5px;
+    padding:26px 0 0; margin:48px 0 0; }
+  footer a { color:var(--dim); }
+  @media (prefers-reduced-motion:reduce){
+    * { animation-duration:.001ms !important; transition-duration:.001ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="wide" style="padding-top:clamp(26px,5vw,48px)">
+  <h1>Sensorimotor map</h1>
+  <p class="lede">Where movement and touch live on your cortex: the motor
+    and touch maps of the human brain, painted from a real 360-area atlas.
+    <b>Click any part of the cortex and it tells you what you hit.</b>
+    Or go straight to the good stuff:
+    <a href="somatotopy.html?areas=every&amp;conn=1">every area of the
+    cortex with its measured cables lit</a>, click a region and watch
+    its wiring light up.</p>
+</div>
+
+<div class="wide">
+  <section class="stage" id="soma">
+    <div class="box booting">
+      <div class="bootload" aria-hidden="true">Loading<i></i></div>
+      <div class="canvas" data-mount></div>
+      <p class="status" data-status style="padding:0 16px;color:var(--faint);font-size:13px">Loading the surface</p>
+      <div class="undercard holopanel" data-card aria-live="polite"></div>
+      <div class="ctl">
+        <div class="row"><span class="lab">Areas</span>
+          <div class="tabs" role="tablist" aria-label="Region group" data-sgroup></div></div>
+        <div class="row"><span class="lab" title="Show both halves of the brain, or just one. Each hemisphere maps and moves the opposite side of the body; hiding one also reveals the medial wall.">Hemisphere</span>
+          <div class="tabs" role="tablist" aria-label="Hemisphere" data-shemi></div></div>
+        <div class="row"><span class="lab">View</span>
+          <div class="tabs" role="tablist" aria-label="View" data-sview></div></div>
+        <div class="row"><span class="lab" title="Fade the cortical surface to
+          see what it hides">Surface</span>
+          <input type="range" min="0" max="100" value="100" data-sopacity
+            aria-label="Surface opacity"></div>
+        <div class="row"><span class="lab" title="The measured whole-body
+          movement map from OpenNeuro ds004044, 62 adults; colour is the
+          winning movement, washed-out colour a narrow win">Measured
+          map</span>
+          <div class="tabs" role="tablist" aria-label="Measured body map"
+            data-smap></div></div>
+        <div class="row"><span class="lab" title="Curated relay chains played
+          stage by stage; solid pulsing lines are measured bundles, dashed
+          are associations, dotted are schematic">Signal walks</span>
+          <select data-swalk aria-label="Choose a signal walk"></select>
+          <button type="button" class="walkgo" data-swalkgo>Play</button>
+          <a href="#circuits" style="font-size:12px;color:var(--dim)">browse
+            all sixteen</a></div>
+        <p class="rinfo" data-sinfo></p>
+      </div>
+    </div>
+    <aside class="side">
+      <div class="legend" data-legend role="group" aria-label="Areas in this group"></div>
+    </aside>
+  </section>
+
+  <section id="circuits" style="margin:26px 0 0" hidden data-circsec>
+    <h2 style="margin:0 0 10px;font-size:13px;font-weight:500;
+      letter-spacing:.12em;text-transform:uppercase;color:var(--faint)">
+      Explore the circuits</h2>
+    <p style="font-size:14px;color:var(--dim);margin:0 0 12px;max-width:820px">
+      <b style="color:var(--ink);font-weight:500">Tap a circuit and the brain
+      above animates it</b>, station by station: a light travels each path.
+      The paths come in three kinds, and the drawing says which: solid
+      pulsing cables are measured fibre bundles, dashed arcs are known
+      associations, dotted arcs are schematic teaching routes. Plain-language
+      descriptions of all sixteen live on
+      <a href="https://amyleesterling.github.io/human-brain/circuits.html" target="_blank" rel="noopener">the circuits page</a>. And for how activity may
+      <i>move</i> across these maps, see <a href="https://amyleesterling.github.io/human-brain/spirals.html" target="_blank" rel="noopener">the spiral
+      waves page</a>: a rotating wave over the touch map, measured in mice
+      and drawn on the human surface as a labelled schematic.</p>
+    <div class="circgal" data-circgal></div>
+  </section>
+</div>
+
+<main class="wrap">
+  <h2>The two strips and the valley between them</h2>
+  <p>Two strips of cortex face each other across a deep fold that runs over
+    the top of your head. The one in front <button class="pv" type="button"
+    data-sel="4"
+    data-why="What just lit up is area 4, primary motor cortex, hugging the
+    front bank of the central sulcus. It relates to movement because it is
+    the cortex's output stage: commands for every voluntary movement leave
+    for the spinal cord from here.">moves your body</button>; the one behind <button class="pv"
+    type="button" data-selgroup="s1"
+    data-why="The four lit strips are S1, primary somatosensory cortex, on
+    the back bank of the central sulcus: the first cortical stop for touch
+    and body sense from the opposite side of the body.">feels it</button>. What you are turning above is the group-average human brain
+    with those regions painted from the HCP-MMP1 atlas, and every click
+    reports the atlas name, the correct hemisphere, and what that piece of
+    brain does.</p>
+  <p><b>What the atlas is.</b> HCP-MMP1 is the Human Connectome Project's
+    multi-modal parcellation (Glasser et&nbsp;al., <i>Nature</i> 2016). It
+    divides each hemisphere into 180 areas, 360 in all, drawn on the brains
+    of 210 healthy young adults and then checked by finding the same borders
+    again in a second, independent group of 210. An area earns a border only
+    where several kinds of measurement change together: the myelin content
+    of the cortex, its thickness, what it does during tasks, and which
+    regions its activity fluctuates with at rest. The surface you are
+    turning is the group average of those same brains, so the areas and the
+    anatomy come from one consistent source. It is the parcellation working
+    neuroscientists argue with, and about, today.</p>
+  <p>The fold is the central sulcus, and it is one of the few landmarks a
+    brain reliably keeps. <button class="pv" type="button" data-fold>Show me
+    the fold.</button> On its front bank sits <b>area 4</b>, primary motor cortex,
+    whose giant output neurons run all the way to the spinal cord; most of
+    their axons cross at the base of the brainstem, which is why each
+    hemisphere moves the opposite side of the body. <a
+    href="https://amyleesterling.github.io/human-brain/tracts.html?bundle=CST_L&amp;pulse=1" target="_blank" rel="noopener">Watch a signal run the
+    measured corticospinal tract.</a> (The measured bundles descend to the
+    midline at the medulla; the crossing itself is textbook anatomy that
+    diffusion tractography cannot cleanly trace.) On the back bank, primary
+    somatosensory cortex is not one area but four narrow strips in a row,
+    <b><button class="pv" type="button" data-sel="3a">3a</button>, <button
+    class="pv" type="button" data-sel="3b">3b</button>, <button class="pv"
+    type="button" data-sel="1">1</button>, <button class="pv" type="button"
+    data-sel="2">2</button></b>, and the order matters: signals about
+    muscle stretch arrive deepest in the fold, skin touch lands just behind it,
+    and each strip further back builds something more assembled, from raw
+    contact to texture to the shape of the thing in your hand. <button
+    class="pv" type="button" data-walk>Watch the strips light up in
+    order.</button></p>
+  <p>Around those two strips the selection widens: <button class="pv"
+    type="button" data-selgroup="premotor">premotor cortex</button> planning
+    movements before M1 fires, the <button class="pv" type="button"
+    data-selgroup="medial" data-show="R">supplementary and cingulate motor
+    areas on the medial wall</button> where self-initiated action starts, the
+    <button class="pv" type="button" data-selgroup="s2">second somatosensory
+    map tucked into the operculum</button>, and <button class="pv"
+    type="button" data-selgroup="parietal">area 5 behind S1</button> keeping
+    track of where your limbs are. The <b>Areas</b> control walks through
+    them, and every card says which is which.</p>
+
+  <h2>The little man this page refuses to draw</h2>
+  <p>The textbook picture of this cortex is the homunculus: a distorted figure
+    draped along the strip, feet on the medial wall, face at the bottom, hands
+    enormous. The broad gradient is real: toes really are represented
+    near the top of the head and lips near the ears, and the hand really does
+    take an outsized share. <button class="pv" type="button"
+    data-gradient>Show the classical anchor points.</button> But the tidy
+    little man is a 1950s summary of stimulation surgeries, and modern
+    measurements keep politely ruining him.</p>
+  <p>Precision imaging has found a <b>somato-cognitive action network</b>
+    whose regions alternate with the foot, hand and mouth territories, so the
+    motor strip is not one continuous body but an interleaving of
+    body-part-specific and whole-body regions (Gordon et&nbsp;al.,
+    <i>Nature</i> 2023).</p>
+  <figure style="margin:20px 0">
+    <img src="interleave-schematic.svg" style="max-width:100%;height:auto"
+      alt="Schematic of the interleaved motor strip after Gordon et al. 2023:
+      foot, hand and mouth bands alternating with inter-effector regions,
+      with area 55b marked beside the inter-effector bands.">
+  </figure>
+  <p> Receptive-field mapping shows body parts overlapping
+    rather than parked in fenced plots, more broadly in M1 than in S1
+    (Schellekens et&nbsp;al., 2018). And intracortical recordings across the
+    precentral gyrus found information about the whole body at every site
+    sampled, arranged as biases in a mosaic rather than islands, with
+    the honest caveat that those arrays mostly sampled the gyral crown,
+    which is largely premotor territory (Deo et&nbsp;al., <i>Nature</i>
+    2026).</p>
+  <p>So this page paints what the atlas actually claims, where the areas
+    are, and keeps the homunculus as history. And the measured body map is
+    now here: switch <b>Measured map</b> on above and the surface wears the
+    responses of 62 adults moving toes, ankles, legs, fingers, wrists,
+    arms, jaws, lips, tongues and eyes in a scanner (OpenNeuro ds004044,
+    CC0), with overlap and uncertainty shown rather than smoothed away.
+    Washed-out colour means the winning movement barely beat the runner-up;
+    the Stability view shows where individuals disagree with the group. It
+    is labelled as the movement map it is.</p>
+
+  <h2>What an atlas is, and is not</h2>
+  <p>The parcellation here is HCP-MMP1: 180 areas per hemisphere, drawn where
+    cortical architecture, function, connectivity and topography all agree a
+    border belongs, in 210 healthy adults (Glasser et&nbsp;al., <i>Nature</i>
+    2016). It is the standard reference map of the human cortex, and it is a
+    <i>population</i> map. Your area 4 is not exactly this area 4: individual
+    brains differ enough that surgeons map each one afresh, with the patient
+    awake and answering. An atlas tells you what is generally true about
+    everyone; it cannot tell you what is precisely true about you.</p>
+
+  <h2 id="guide">Reference guide: the sensorimotor cortex</h2>
+  <p><b>1. The landmark.</b> The central sulcus is one of the few folds every
+    human brain reliably has. Everything in this page is organised around it:
+    motor cortex on the anterior bank, somatosensory cortex on the posterior
+    bank, and a body map draped along both, feet at the top of the head near
+    the midline, face down by the ear, hand claiming the largest share.</p>
+  <p><b>2. Output.</b> Area 4, primary motor cortex, contains the giant layer
+    5 pyramidal neurons whose axons form the corticospinal tract, about <a
+    href="https://amyleesterling.github.io/human-brain/tracts.html?bundle=CST_L&amp;pulse=1" target="_blank" rel="noopener">134 millimetres of measured
+    cable from cortex to cord in this site's tract atlas</a>. Most fibres
+    cross at the pyramidal decussation, so each hemisphere moves the
+    opposite body. M1 does not act alone: dorsal and
+    ventral premotor cortex select and shape movements, the supplementary
+    motor area on the medial wall handles self-initiated sequences, and the
+    cingulate motor areas bring motivation and effort into action, with
+    their own spinal projections.</p>
+  <p><b>3. Input.</b> S1 is four strips in functional order. Area 3a, deepest
+    in the sulcus, receives proprioception from muscle spindles and joints.
+    Area 3b, the classical primary touch map, receives fine cutaneous input.
+    Area 1, on the crown, builds texture and motion across the skin. Area 2,
+    rearmost, combines touch with position into shape and grasp. Behind
+    them, area 5 integrates limb state for action; below, S2 and the
+    parietal operculum hold second-order body maps that receive from both
+    body sides; area 43 takes the mouth and tongue territory where the
+    sulcus meets the operculum.</p>
+  <p><b>4. The insula.</b> Buried in the Sylvian fissure, the insula carries
+    the body's internal state: its posterior granular cortex is primary
+    interoceptive territory for temperature, pain-related and visceral
+    signals, and its anterior divisions integrate that state with emotion
+    and salience. In 2026, intracranial recording and stimulation showed the
+    insula also encodes a somatotopic motor map with effector-specific
+    connections to M1 (PNAS, doi:10.1073/pnas.2517734123). The body is
+    represented in more than one place.</p>
+  <p><b>5. The homunculus, then and now.</b> Penfield's cartoon summarised
+    stimulation surgeries: a single distorted body along the strip. The
+    broad gradient is real. But precision imaging found a somato-cognitive
+    action network interleaved with the foot, hand and mouth territories
+    (Gordon et al., Nature 2023, doi:10.1038/s41586-023-05964-2), population
+    receptive fields overlap rather than parcel the body (Schellekens et
+    al., NeuroImage 2018, doi:10.1016/j.neuroimage.2018.06.062), and
+    intracortical recordings across the precentral gyrus found whole-body
+    information at every sampled site, arranged as a mosaic of biases,
+    sampled mostly on the premotor crown (Deo et al., Nature 2026,
+    doi:10.1038/s41586-026-10653-x). The strip is a real map and not a tidy
+    one.</p>
+  <p><b>6. The atlas.</b> The parcellation painted here is HCP-MMP1: 180
+    areas per hemisphere, drawn where architecture, function, connectivity
+    and topography agree in 210 adults (Glasser et al., Nature 2016,
+    doi:10.1038/nature18933). The <a href="?areas=every"><b>Every area</b> mode</a> paints all 360, and
+    hovering or tapping names any of them. It is a population reference:
+    individual brains differ enough that surgical mapping is still done
+    awake, person by person. The measured whole-body movement map from
+    OpenNeuro ds004044 (62 adults, CC0) now ships on this page as the
+    <b>Measured map</b> control, with its overlap and uncertainty shown
+    rather than smoothed away.</p>
+
+  <p class="note">This is a population-level educational map built from a
+    group-average atlas. Individual brains vary, body representations
+    overlap, and nothing here is a diagnostic or surgical map.</p>
+
+  <footer>
+    <p>
+      <a href="https://amyleesterling.github.io/human-brain/credits.html" target="_blank" rel="noopener"><b>Citations &amp; credits</b></a> &middot;
+      <a href="./">A cubic millimetre</a> &middot;
+      <a href="https://amyleesterling.github.io/human-brain/tracts.html" target="_blank" rel="noopener">The white matter</a> &middot;
+      <a href="https://amyleesterling.github.io/human-brain/pain.html" target="_blank" rel="noopener">Pain</a> &middot;
+      <a href="https://amyleesterling.github.io/human-brain/spirals.html" target="_blank" rel="noopener">Spiral waves</a> &middot;
+      <a href="https://amyleesterling.github.io/human-brain/retinotopy.html" target="_blank" rel="noopener">Retinotopy</a> &middot;
+      <a href="https://amyleesterling.github.io/human-brain/scales.html" target="_blank" rel="noopener">Microseconds to decades</a> &middot;
+      <a href="https://amyleesterling.github.io/human-brain/ladder.html" target="_blank" rel="noopener">Brain to synapse</a> &middot;
+      Source: <a href="https://github.com/amyleesterling/human-brain">github.com/amyleesterling/human-brain</a>.
+      Built by <a href="https://x.com/amyneurons">Amy Sterling</a>.</p>
+  </footer>
+</main>
+
+<script src="scout-trace.js?v=3"></script>
+<script src="holobar.js?v=2"></script>
+<script type="module">
+  import { mountSomatotopy } from "./somatotopy.js?v=31";
+  const el = document.getElementById("soma");
+  const unboot = function () {
+    const b = el.querySelector(".box.booting");
+    if (b) b.classList.remove("booting");
+  };
+  mountSomatotopy(el).then(function (h) { window.__soma = h; }).catch(function (e) {
+    unboot();
+    const s = el.querySelector("[data-status]");
+    if (s) s.textContent = "The map did not load. " + e.message;
+    throw e;
+  });
+  /* backstop: never leave the loading chip up if the boot path stalls */
+  setTimeout(unboot, 8000);
+</script>
+</body>
+</html>
